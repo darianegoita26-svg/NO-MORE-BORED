@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b18">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="NO MORE BORED — joc de petrecere pentru prieteni. Întrebări, provocări și momente memorabile.">
+<title>NO MORE BORED</title>
+<style>
+:root{--bg:#090b18;--panel:#171a30;--panel2:#222743;--gold:#d8b8ff;--gold2:#f6d5ff;--cream:#fff9ff;--muted:#c9c4dc;--line:#51476e;--accent:#c5a6ff}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 4% 5%,#7137a8 0%,transparent 30%),radial-gradient(ellipse at 96% 12%,#087e8b 0%,transparent 28%),radial-gradient(ellipse at 80% 88%,#7a315e 0%,transparent 27%),radial-gradient(ellipse at 50% -15%,#34305f 0%,#111426 43%,#080b18 80%);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{width:min(760px,100%);margin:0 auto;padding:24px 20px 46px;min-height:100vh;display:flex;flex-direction:column}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}.brand{font-size:12px;letter-spacing:.28em;color:var(--gold);font-weight:800}.lang{border:1px solid var(--line);border-radius:999px;background:#1b1830;color:var(--cream);padding:8px 13px;font-size:12px;letter-spacing:.08em}.screen{display:none;animation:rise .35s ease both}.screen.active{display:block}@keyframes logoGlow{from{filter:drop-shadow(0 0 5px #c59cff55)}to{filter:drop-shadow(0 0 18px #ff91c877)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:800;margin:0 0 12px}.hero{text-align:center;padding:35px 0 24px}.logo{font-size:clamp(38px,9vw,66px);line-height:.98;letter-spacing:-.065em;font-weight:950;margin:0;color:var(--cream)}.logo span{background:linear-gradient(90deg,#c59cff,#ff91c8,#75dfd0,#ffad72);-webkit-background-clip:text;background-clip:text;color:transparent;animation:logoGlow 4s ease-in-out infinite alternate}.sub{color:var(--muted);line-height:1.6;max-width:440px;margin:17px auto 0;font-size:14px}.title{font-size:clamp(28px,6vw,42px);line-height:1.08;letter-spacing:-.04em;margin:0 0 12px}.desc{color:var(--muted);line-height:1.6;font-size:14px;margin:0 0 25px}.panel{background:linear-gradient(145deg,#30264d,#171a30);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}.field{width:100%;border:1px solid #494235;background:#111321;color:var(--cream);border-radius:13px;padding:15px 16px;outline:none}.field:focus{border-color:var(--gold)}.btn{width:100%;border:0;border-radius:14px;padding:16px 18px;background:linear-gradient(110deg,#c59cff,#ff91c8 52%,#75dfd0);color:#171321;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 24px #c5a96a24}.btn:disabled{opacity:.35;cursor:not-allowed}.btn:not(:disabled){background:linear-gradient(110deg,#c59cff,#ff91c8 52%,#75dfd0);box-shadow:0 9px 28px #c59cff35}.btn:not(:disabled):active{transform:translateY(1px)}.choice:focus-visible,.mode:focus-visible,.option:focus-visible,button:focus-visible{outline:2px solid #7de2d1;outline-offset:3px}.btn.secondary{background:#1b1915;color:var(--cream);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}.stack{display:grid;gap:12px}.row{display:flex;gap:10px}.row>*{flex:1}.small{font-size:12px;color:var(--muted);line-height:1.5}.player-count{display:flex;align-items:center;justify-content:space-between;margin:16px 0;color:var(--muted);font-size:13px}.player-list{display:grid;gap:8px;margin:16px 0}.player{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#111}.player button{background:transparent;border:0;color:#b8a98c;font-size:18px}.progress{height:4px;background:#28251f;border-radius:10px;overflow:hidden;margin:0 0 25px}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}.round-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.choice{border:1px solid var(--line);background:#171829;color:var(--cream);border-radius:13px;padding:15px 8px;font-weight:800}.choice.selected{border-color:#ffd166;background:linear-gradient(135deg,#59452b,#3b2e52);color:#fff0bd;box-shadow:inset 0 0 0 1px #ffd16666,0 6px 18px #ffd16622}.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.mode{min-height:145px;text-align:left;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#44366f,#252447);color:var(--cream);padding:16px;position:relative;overflow:hidden}.mode:before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-35px;background:var(--mode,#d8bd83);opacity:.1;filter:blur(4px)}.mode .num{font-size:10px;color:var(--mode,var(--gold));letter-spacing:.18em;font-weight:900}.mode strong{display:block;font-size:16px;margin:10px 0 7px;letter-spacing:-.02em}.mode small{display:block;color:var(--muted);font-size:11px;line-height:1.45}.mode.selected{border-color:var(--mode,var(--gold));background:linear-gradient(145deg,color-mix(in srgb,var(--mode) 23%,#24263d),#171a30);box-shadow:inset 0 0 0 1px var(--mode,var(--gold)),0 10px 28px color-mix(in srgb,var(--mode) 18%,transparent)}.mode .mark{display:none;position:absolute;right:13px;bottom:12px;color:var(--mode,var(--gold));font-size:18px}.mode.selected .mark{display:block}
+.game-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--muted);font-size:12px}.tag{border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:var(--gold);letter-spacing:.08em}.question-card{padding:28px 22px;text-align:center;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 42%,#252846) 0%,#20233e 54%,#121629 100%);box-shadow:0 16px 48px color-mix(in srgb,var(--accent) 12%,transparent);min-height:210px;display:flex;flex-direction:column;justify-content:center;margin:15px 0 18px}.question-card .qmode{color:var(--gold);font-size:10px;letter-spacing:.22em;font-weight:900;margin-bottom:17px}.question-card h2{font-size:clamp(23px,5vw,34px);line-height:1.2;letter-spacing:-.035em;margin:0}.turn{color:var(--muted);font-size:13px;text-align:center;margin:0 0 16px}#turnLabel{font-size:clamp(19px,4.8vw,25px);font-weight:850;line-height:1.3;color:var(--gold2);margin:8px 0 20px}.options{display:grid;gap:9px}.option{width:100%;padding:14px;border:1px solid var(--line);background:#151411;color:var(--cream);border-radius:13px;text-align:left}.option.selected{border-color:var(--gold);background:#282216}.option.correct{border-color:#45d6a0;background:#12352f}.option.wrong{border-color:#ff718b;background:#3a1c2a}.option:disabled{opacity:1;cursor:default}.reveal{padding:18px;border:1px solid #655638;background:#211c12;border-radius:16px;text-align:center;margin:15px 0}.reveal strong{color:var(--gold2)}.pill{display:inline-block;background:#282216;color:var(--gold);border-radius:999px;padding:7px 11px;font-size:11px;margin:4px}.footer-note{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#aaa4c5;font-size:11px;letter-spacing:.08em;margin-top:auto;padding-top:34px}.footer-note .lang{order:-1;background:rgba(31,27,57,.86);border-color:#67578e;box-shadow:0 8px 24px #0004;padding:9px 16px}.footer-note .lang:focus-visible,.option:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}.hide{display:none!important}.center{text-align:center}.back{background:none;border:0;color:var(--muted);padding:0 0 18px;font-size:13px}.notice{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+@media(min-width:620px){.modes{grid-template-columns:repeat(5,minmax(0,1fr))}.mode{min-height:180px}.shell{padding-top:32px}.hero{padding:65px 0 35px}.panel{padding:28px}.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.shell{padding-left:14px;padding-right:14px}.modes{gap:8px}.mode{padding:12px;min-height:138px}.mode strong{font-size:14px}.round-grid{grid-template-columns:repeat(3,1fr)}}
+.confetti{font-size:24px;letter-spacing:8px;animation:rise .7s ease infinite alternate;margin-bottom:12px}.mode{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.mode:active{transform:scale(.97)}.question-card{animation:rise .35s ease both}\n</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#11142b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NO MORE BORED">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+<body>
+<div class="shell">
+
+
+<section class="screen active" id="home">
+<div class="hero"><p class="eyebrow">THE PARTY STARTS HERE</p><h1 class="logo">NO MORE<br><span>BORED.</span></h1><p class="sub" data-i18n="tagline">Un singur telefon. Toți prietenii. O mulțime de momente de neuitat.</p></div>
+<div class="stack"><button class="btn" id="startBtn" data-i18n="start">Începe jocul</button><p class="small center" data-i18n="homeNote">Jucați împreună, pe rând. Fără puncte. Doar distracție.</p></div>
+</section>
+
+<section class="screen" id="players">
+<button class="back" data-back="home" data-i18n="back">← Înapoi</button>
+<div class="progress"><span id="playerProgress"></span></div>
+<p class="eyebrow" data-i18n="step1">PASUL 1 / JUCĂTORI</p><h1 class="title" data-i18n="playersTitle">Cine joacă?</h1>
+<p class="desc" id="playerPrompt">Primul jucător, scrie-ți numele.</p>
+<div class="panel">
+<label class="small" for="playerName" data-i18n="nameLabel">NUMELE JUCĂTORULUI</label>
+<div class="row" style="margin-top:9px"><input class="field" id="playerName" maxlength="18" autocomplete="off" placeholder="Numele tău"><button class="btn" style="width:auto;padding:0 18px" id="addPlayer" data-i18n="add">Adaugă</button></div>
+<div class="player-count"><span data-i18n="playersAdded">Jucători adăugați</span><strong id="playerCount">0 / 15</strong></div>
+<div class="player-list" id="playerList"></div>
+<button class="btn" id="playersDone" disabled data-i18n="continue">Continuă</button>
+<p class="notice" data-i18n="playerHint">Dați telefonul mai departe după fiecare nume. Sunt necesari cel puțin 2 jucători.</p>
+</div>
+</section>
+
+<section class="screen" id="rounds">
+<button class="back" data-back="modes" data-i18n="back">← Înapoi</button>
+<p class="eyebrow" data-i18n="step3">PASUL 3 / DURATĂ</p><h1 class="title" data-i18n="roundTitle">Câte runde jucăm?</h1><p class="desc" data-i18n="roundDesc">Alegeți câte întrebări sau provocări vreți în sesiunea voastră.</p>
+<div class="panel"><div class="round-grid" id="roundChoices"></div><p class="notice" id="roundInfo"></p><button class="btn" id="roundsDone" style="margin-top:20px" data-i18n="continue">Continuă</button></div>
+</section>
+
+<section class="screen" id="modes">
+<button class="back" data-back="players" data-i18n="back">← Înapoi</button>
+<p class="eyebrow" data-i18n="step2">PASUL 2 / MODUL DE JOC</p><h1 class="title" data-i18n="modeTitle">Alege atmosfera.</h1><p class="desc" data-i18n="modeDesc">Alegeți un singur mod. Fiecare are propriile întrebări și reguli.</p>
+<div class="modes" id="modeGrid"></div><button class="btn" id="modeDone" disabled style="margin-top:18px" data-i18n="play">Hai să jucăm</button>
+</section>
+
+<section class="screen" id="game">
+<div style="display:flex;justify-content:flex-start;align-items:center;margin-bottom:14px"><button class="back" id="gameHomeBtn" type="button">← <span data-i18n="home">Meniu</span></button></div>
+<div class="game-head"><span class="tag" id="gameModeTag">MODE</span><span id="roundLabel">01 / 08</span></div>
+<div class="progress"><span id="gameProgress"></span></div>
+<p class="turn" id="turnLabel"></p>
+<div class="question-card"><div class="qmode" id="questionType">THE QUESTION</div><h2 id="questionText"></h2></div>
+<div id="gameInteraction"></div>
+<div id="gameActions" class="stack" style="margin-top:14px"></div>
+<p class="notice center" data-i18n="skipNote">Poți sări peste orice întrebare sau provocare. Respectați-vă reciproc.</p>
+</section>
+
+<section class="screen" id="finish">
+<div class="hero"><p class="eyebrow" data-i18n="complete">GAME COMPLETE</p><h1 class="logo" style="font-size:clamp(36px,9vw,58px)">THAT WAS<br><span>FUN.</span></h1><p class="sub" data-i18n="finishText">Ați făcut amintiri. Asta contează.</p></div>
+<div class="stack"><button class="btn" id="againBtn" data-i18n="again">Joacă din nou</button><button class="btn secondary" id="homeBtn" data-i18n="home">Acasă</button></div>
+</section>
+<footer class="footer-note"><button class="lang" id="langBtn" type="button">RO / EN</button><span>NO MORE BORED · MADE FOR GOOD COMPANY</span></footer>
+</div>
+<script>
+
+const T={
+ro:{tagline:"Un singur telefon. Toți prietenii. O mulțime de momente de neuitat.",start:"PLAY",homeNote:"4 MODURI. DISTRACȚIE INFINITĂ.",back:"← Înapoi",step1:"PASUL 1 / JUCĂTORI",playersTitle:"Cine joacă?",nameLabel:"NUMELE JUCĂTORULUI",add:"Adaugă",playersAdded:"Jucători adăugați",continue:"Continuă",playerHint:"Dați telefonul mai departe după fiecare nume. Sunt necesari cel puțin 2 jucători.",step2:"PASUL 2 / MODUL DE JOC",roundTitle:"Câte runde jucăm?",roundDesc:"Alegeți durata sesiunii.",step3:"PASUL 3 / DURATĂ",modeTitle:"Alegeți modul.",modeDesc:"Patru moduri. Aceeași doză de haos.",play:"Hai să jucăm",skip:"Sari peste",next:"Următoarea",reveal:"Arată rezultatul",submit:"Confirmă",choose:"Alege un răspuns",voteFor:"Votează în secret persoana care se potrivește cel mai bine.",yourTurn:"Rândul lui {name} — ia telefonul.",waiting:"Dați telefonul următorului jucător.",voteDone:"Vot înregistrat în secret.",votes:"Voturi înregistrate",result:"Rezultatul grupului",complete:"JOC ÎNCHEIAT",finishText:"LET THE CHAOS BEGIN.",again:"Joacă din nou",home:"Meniu",skipNote:"Respectați-vă reciproc. Puteți sări peste orice provocare.",prompt:"ÎNTREBARE",challenge:"PROVOCARE",discuss:"Discutați împreună",allAnswer:"Fiecare răspunde pe rând",story:"Construiți povestea împreună",pickPlayer:"Alege un jucător",roundInfo:"Runde: {n}.",needName:"Scrie un nume înainte să continui.",minPlayers:"Adăugați cel puțin 2 jucători.",playerPrompt:"Jucătorul {n}, scrie-ți numele.",vote:"Începe votarea",time:"Timp rămas",guess:"Ghicește cuvântul secret",eliminated:"a fost eliminat(ă).",impostorWins:"IMPOSTORUL CÂȘTIGĂ!",groupWins:"GRUPUL CÂȘTIGĂ!",correct:"Corect! Ai ghicit cuvântul.",wrong:"Nu acesta era cuvântul. Grupul câștigă!",restart:"Joc nou",revealRole:"Apasă butonul pentru a vedea rolul",hideRole:"Apasă butonul pentru a ascunde rolul și a pasa telefonul",begin:"Începe {name}!",clue:"Spune un indiciu despre cuvânt, fără să-l rostești.",votePrivate:"Fiecare votează în secret pentru cine crede că este impostorul.",voteResult:"Votul s-a încheiat",accused:"Persoana eliminată",survivors:"Jucători rămași",secretOptions:["Aventură","Mâncare","Muzică","Călătorie"],chaosFor:"Provocare adaptată pentru {n} jucători",},
+en:{tagline:"One phone. All your friends. A whole lot of unforgettable moments.",start:"PLAY",homeNote:"4 MODES. INFINITE FUN.",back:"← Back",step1:"STEP 1 / PLAYERS",playersTitle:"Who's playing?",nameLabel:"PLAYER NAME",add:"Add",playersAdded:"Players added",continue:"Continue",playerHint:"Pass the phone after each name. At least 2 players are needed.",step2:"STEP 2 / GAME MODE",roundTitle:"How many rounds?",roundDesc:"Choose your session length.",step3:"STEP 3 / LENGTH",modeTitle:"Choose your mode.",modeDesc:"Four modes. One shared dose of chaos.",play:"Let's play",skip:"Skip",next:"Next",reveal:"Reveal results",submit:"Submit",choose:"Choose an answer",voteFor:"Secretly vote for the person who fits best.",yourTurn:"{name}'s turn — take the phone.",waiting:"Pass the phone to the next player.",voteDone:"Your secret vote is recorded.",votes:"Votes recorded",result:"Group results",complete:"GAME COMPLETE",finishText:"LET THE CHAOS BEGIN.",again:"Play again",home:"Menu",skipNote:"Be kind to each other. You can skip any challenge.",prompt:"QUESTION",challenge:"CHALLENGE",discuss:"Discuss together",allAnswer:"Everyone answers in turn",story:"Build the story together",pickPlayer:"Choose a player",roundInfo:"Rounds: {n}.",needName:"Enter a name before continuing.",minPlayers:"Add at least 2 players.",playerPrompt:"Player {n}, enter your name.",vote:"Start voting",time:"Time left",guess:"Guess the secret word",eliminated:"has been eliminated.",impostorWins:"THE IMPOSTOR WINS!",groupWins:"THE GROUP WINS!",correct:"Correct! You guessed the word.",wrong:"That wasn't the word. The group wins!",restart:"New game",revealRole:"Tap the button to reveal your role",hideRole:"Tap the button to hide your role and pass the phone",begin:"{name} starts!",clue:"Give a clue about the word without saying it.",votePrivate:"Everyone secretly votes for who they think is the impostor.",voteResult:"Voting is over",accused:"Eliminated player",survivors:"Players remaining",secretOptions:["Adventure","Food","Music","Travel"],chaosFor:"Challenge adapted for {n} players",}
+};
+let quizCategory=null,quizScores={},quizQuestion=null,quizAnswered=false,quizQuestionPool=[];
+let lang="ro",players=JSON.parse(localStorage.getItem("nmb_players")||"[]"),roundCount=8,modeId=null,round=0,turn=0,votes=[],answers=[],storyText="",currentQuestion="",modePhase="play",impostorIndex=-1,impostorWord="",alive=[],voterIndex=0,accusedIndex=-1;
+const $=id=>document.getElementById(id),tr=(key,vars={})=>Object.entries(vars).reduce((s,[k,v])=>s.replaceAll("{"+k+"}",v),T[lang][key]||key);
+const modes=[
+{id:"likely",color:"#c5a6ff",ro:["WHO'S MOST LIKELY?","Votați în secret. Descoperiți rezultatul împreună."],en:["WHO'S MOST LIKELY?","Vote secretly. Reveal the result together."]},
+{id:"secret",color:"#ff91c8",ro:["QUIZ BATTLE","Alegeți o categorie. Răspundeți pe rând și câștigați puncte."],en:["QUIZ BATTLE","Choose a category. Take turns answering and earn points."]},
+{id:"chaos",color:"#ffad72",ro:["CHAOS CHALLENGE","Provocări surpriză, adaptate grupului."],en:["CHAOS CHALLENGE","Surprise challenges, adapted to your group."]},
+{id:"impostor",color:"#a8a0ff",ro:["IMPOSTOR","Indiciile sunt secrete. Cine minte?"],en:["IMPOSTOR","Clues are secret. Who is bluffing?"]}
+];
+const bank={
+likely:{ro:["Cine ar putea deveni celebru dintr-un motiv neașteptat?","Cine ar organiza cea mai spontană excursie?","Cine ar supraviețui cel mai bine într-o aventură imaginară?","Cine ar începe să danseze fără muzică?","Cine ar avea cele mai creative idei?","Cine ar putea ține un secret cel mai mult?","Cine ar deveni prieten cu un necunoscut în cinci minute?","Cine ar inventa o sărbătoare nouă?","Cine ar inventa un dans care ar deveni viral?","Cine ar găsi cel mai repede o soluție creativă?","Cine ar putea vorbi cel mai convingător cu un extraterestru?","Cine ar transforma o zi obișnuită într-o aventură?","Cine ar avea cele mai neașteptate hobby-uri?","Cine ar inventa cel mai bun nume pentru o trupă?","Cine ar deveni ghid turistic într-un oraș imaginar?","Cine ar face o prezentare excelentă despre un subiect caraghios?","Cine ar putea recunoaște o melodie după primele două note?","Cine ar organiza o petrecere cu o temă neașteptată?","Cine ar crea un joc nou în doar cinci minute?","Cine ar avea cele mai bune replici într-un film de comedie?","Cine ar găsi o utilizare genială pentru un obiect banal?","Cine ar putea improviza o poveste pe loc?","Cine ar alege cel mai interesant nume pentru o planetă?","Cine ar face un podcast despre cele mai ciudate lucruri?","Cine ar putea transforma o greșeală într-o glumă bună?","Cine ar avea cele mai originale idei pentru o vacanță?","Cine ar deveni campion la un sport inventat?","Cine ar putea ține un discurs inspirațional despre pizza?","Cine ar inventa o aplicație complet inutilă, dar amuzantă?","Cine ar fi cel mai bun detectiv într-un mister fictiv?"],en:["Who could become famous for an unexpected reason?","Who would plan the most spontaneous trip?","Who would do best on an imaginary adventure?","Who would start dancing with no music?","Who has the most creative ideas?","Who could keep a secret the longest?","Who would make a new friend in five minutes?","Who would invent a brand-new holiday?","Who would invent a dance that goes viral?","Who would find a creative solution the fastest?","Who could talk most convincingly to an alien?","Who would turn an ordinary day into an adventure?","Who would have the most unexpected hobbies?","Who would invent the best name for a band?","Who would become a tour guide in an imaginary city?","Who would give a great presentation about a silly topic?","Who could recognize a song from its first two notes?","Who would organize a party with an unexpected theme?","Who would create a new game in just five minutes?","Who would have the best lines in a comedy movie?","Who would find a brilliant use for an ordinary object?","Who could improvise a story on the spot?","Who would choose the most interesting name for a planet?","Who would make a podcast about the strangest things?","Who could turn a mistake into a good joke?","Who would have the most original holiday ideas?","Who would become champion of an invented sport?","Who could give an inspiring speech about pizza?","Who would invent a completely useless but funny app?","Who would be the best detective in a fictional mystery?"]},
+secret:{ro:["Ce superputere inutilă ți-ar plăcea să ai?","Ce titlu ar avea filmul despre grupul vostru?","Ce lucru banal ar trebui să devină sport olimpic?","Ce animal ar fi cel mai bun profesor?","Ce invenție ar face viața mai amuzantă?","Care ar fi numele unei trupe formate din voi?","Ce obiect ar merita propria lui zi națională?","Ce nume ar avea cafeneaua perfectă pentru grupul vostru?","Ce combinație neașteptată de mâncare ai încerca?","Ce talent ar fi amuzant să poată avea toată lumea?","Ce regulă nouă ai introduce pentru o zi?","Ce animal ar fi cel mai bun prezentator TV?","Ce sunet ar trebui să aibă soneria tuturor?","Ce lucru mic îți poate îmbunătăți instantaneu ziua?","Dacă grupul ar avea un muzeu, ce exponat ar fi la intrare?","Ce superputere ai folosi doar pentru lucruri banale?","Ce titlu ar avea o carte despre ultima voastră ieșire?","Ce invenție ar face temele mai distractive?","Ce culoare ar avea o zi perfectă?","Ce obiect ai trimite într-o misiune spațială simbolică?","Ce emisiune TV ați putea prezenta împreună?","Ce cuvânt ai adăuga în dicționar?","Ce ar trebui să fie inclus într-un kit de supraviețuire pentru luni?","Ce aromă de înghețată ar reprezenta grupul?","Ce obiect ar fi cel mai amuzant dacă ar putea vorbi?","Ce sărbătoare complet nouă ai inventa?","Ce personaj fictiv ar fi un coleg de clasă interesant?","Ce lucru banal ar merita o ceremonie de premiere?","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)"],en:["What useless superpower would you love to have?","What would the movie about your group be called?","What ordinary thing should become an Olympic sport?","Which animal would make the best teacher?","What invention would make life more fun?","What would your group band be called?","What object deserves its own national day?","What would your group's perfect café be called?","What unexpected food combination would you try?","What funny talent would be amusing if everyone had it?","What new rule would you introduce for one day?","Which animal would make the best TV host?","What sound should everyone's doorbell make?","What small thing can instantly improve your day?","If your group had a museum, what would be the first exhibit?","What superpower would you use only for everyday tasks?","What would a book about your last hangout be titled?","What invention would make homework more fun?","What colour would a perfect day be?","What object would you send on a symbolic space mission?","What TV show could you host together?","What word would you add to the dictionary?","What should be in a survival kit for Mondays?","What ice cream flavour would represent the group?","Which object would be funniest if it could talk?","What completely new holiday would you invent?","Which fictional character would be an interesting classmate?","What ordinary thing deserves an awards ceremony?","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)"]},
+laugh:{ro:["Inventați o reclamă de 10 secunde pentru un obiect de pe masă.","Descrieți o lingură ca și cum ar fi o invenție revoluționară.","Spuneți o scuză absurdă pentru întârzierea la o întâlnire cu extratereștrii.","Inventați un slogan pentru o șosetă celebră.","Faceți o prezentare dramatică a celui mai banal obiect din apropiere.","Vindeți un creion ca și cum ar fi cel mai nou gadget.","Faceți reclama unui nor imaginar în maximum 10 secunde.","Prezentați o șosetă ca pe o vedetă de cinema.","Inventați un mesaj vocal lăsat de un cartof celebru.","Explicați de ce lingurile sunt de fapt supereroi.","Creați un slogan pentru o umbrelă care nu se deschide.","Jucați o conferință de presă despre dispariția ultimului biscuit.","Descrieți un sandviș ca pe o operă de artă.","Inventați o scuză amuzantă pentru un dragon care întârzie.","Faceți o prezentare dramatică a unui elastic de păr.","Imaginați-vă că sunteți comentatori la o cursă de melci.","Creați un slogan pentru o pernă foarte ambițioasă.","Spuneți prognoza meteo pentru planeta Bomboanelor.","Interpretați o reclamă pentru aer proaspăt la borcan.","Inventați un interviu cu un pantof care călătorește.","Descrieți o banană ca pe un artefact rar.","Faceți o invitație oficială la campionatul de stat degeaba.","Inventați trei recenzii pentru un restaurant imaginar de nori.","Jucați rolul unui robot care a descoperit glumele.","Prezentați un obiect din apropiere ca pe o comoară regală.","Inventați o reclamă pentru o mașină de făcut curcubeie.","Explicați foarte serios de ce pinguinii ar conduce o bibliotecă.","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["Invent a 10-second advert for an object on the table.","Describe a spoon as if it were a revolutionary invention.","Give an absurd excuse for being late to meet aliens.","Invent a slogan for a famous sock.","Dramatically introduce the most ordinary object nearby.","Sell a pencil as if it were the newest gadget.","Advertise an imaginary cloud in no more than 10 seconds.","Introduce a sock like a movie star.","Invent a voice message left by a famous potato.","Explain why spoons are actually superheroes.","Create a slogan for an umbrella that never opens.","Act out a press conference about the last biscuit going missing.","Describe a sandwich as if it were a work of art.","Invent a funny excuse for a dragon who is late.","Give a dramatic presentation of a hair tie.","Pretend you are commentators at a snail race.","Create a slogan for a very ambitious pillow.","Give the weather forecast for Candy Planet.","Perform an advert for fresh air in a jar.","Invent an interview with a travelling shoe.","Describe a banana as a rare artefact.","Make an official invitation to the doing-nothing championship.","Invent three reviews for an imaginary cloud restaurant.","Act as a robot that has discovered jokes.","Present a nearby object as a royal treasure.","Invent an advert for a rainbow-making machine.","Seriously explain why penguins should run a library.","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+act:{ro:["Mimează un robot care învață să danseze.","Mimează o pisică foarte politicoasă.","Mimează pe cineva care încearcă să deschidă o ușă imaginară blocată.","Mimează un prezentator meteo într-o zi cu vreme ciudată.","Mimează un pinguin care se grăbește.","Mimează un astronaut care plutește printr-o cameră fără gravitație.","Mimează un chelner care servește invizibilități.","Mimează un dinozaur care încearcă să fie discret.","Mimează un magician al cărui truc nu merge.","Mimează un cățel care aude cuvântul «plimbare».","Mimează un bucătar care gătește într-o bucătărie imaginară.","Mimează un detectiv care găsește un indiciu minuscul.","Mimează un robot rămas fără baterie.","Mimează un turist care face poze la orice.","Mimează un dirijor care conduce o orchestră de pisici.","Mimează o persoană care merge pe o podea lipicioasă.","Mimează un vampir care încearcă să mănânce înghețată rece.","Mimează un pescar care a prins un pește imaginar uriaș.","Mimează un prezentator de concurs foarte entuziasmat.","Mimează o girafă care încearcă să se strecoare pe furiș.","Mimează un explorator care descoperă o comoară ciudată.","Mimează pe cineva care dansează în pantofi prea mari.","Mimează o broască țestoasă care se grăbește la autobuz.","Mimează un pilot care aterizează pe o pernă.","Mimează un profesor care predă limba extratereștrilor.","Mimează o persoană care încearcă să fotografieze un fluture imaginar.","Mimează un clovn care încearcă să rămână serios.","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["Act like a robot learning to dance.","Act like an extremely polite cat.","Act like someone trying to open an imaginary stuck door.","Act like a weather presenter on a very strange day.","Act like a penguin in a hurry.","Act out an astronaut floating in a zero-gravity room.","Act out a waiter serving invisible food.","Act out a dinosaur trying to be discreet.","Act out a magician whose trick fails.","Act out a puppy hearing the word “walk”.","Act out a chef cooking in an imaginary kitchen.","Act out a detective finding a tiny clue.","Act out a robot running out of battery.","Act out a tourist taking photos of everything.","Act out a conductor leading an orchestra of cats.","Act out someone walking on a sticky floor.","Act out a vampire trying to eat cold ice cream.","Act out a fisher catching an imaginary giant fish.","Act out a very enthusiastic game-show host.","Act out a giraffe trying to sneak around.","Act out an explorer discovering a strange treasure.","Act out someone dancing in shoes that are too big.","Act out a tortoise hurrying to catch a bus.","Act out a pilot landing on a pillow.","Act out a teacher giving an alien-language lesson.","Act out someone trying to photograph an imaginary butterfly.","Act out a clown trying to stay serious.","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+team:{ro:["Creați împreună o strângere de mână secretă în 20 de secunde.","Inventați un nume și un salut pentru echipa voastră.","Construiți o poveste în care fiecare spune câte un cuvânt.","Găsiți cinci utilizări amuzante pentru o cutie imaginară.","Faceți o statuie de grup care reprezintă «vacanța perfectă».","Inventați un salut de echipă folosind doar trei mișcări.","Construiți o poveste în care fiecare adaugă exact cinci cuvinte.","Alegeți un obiect și inventați împreună trei utilizări noi.","Creați o reclamă de grup pentru o vacanță pe Lună.","Numărați până la 20 fără să stabiliți ordinea vorbitorilor.","Inventați o mascotă pentru grup și descrieți-o.","Faceți o statuie de grup care reprezintă «surpriza».","Găsiți împreună cinci cuvinte care rimează cu «soare».","Creați un refren original de două versuri pentru echipa voastră.","Inventați un sport care se joacă fără minge.","Descrieți pe rând câte o piesă dintr-un castel imaginar.","Alegeți trei obiecte și creați o poveste care le leagă.","Găsiți o soluție creativă pentru o navă spațială fără ferestre.","Inventați un meniu pentru un restaurant destinat extratereștrilor.","Creați o poză de grup imaginară pentru coperta unui album.","Faceți o listă de cinci lucruri care ar face o zi perfectă.","Inventați o limbă cu trei cuvinte și traduceți o propoziție.","Alegeți un nume pentru o insulă imaginară și descrieți-o.","Construiți o poveste în care fiecare adaugă un sunet și o propoziție.","Creați împreună un dans de patru pași, ușor de repetat.","Imaginați un festival și stabiliți trei atracții ale lui.","Inventați un premiu amuzant pe care îl poate câștiga toată lumea.","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["Create a secret handshake together in 20 seconds.","Invent a team name and a team greeting.","Build a story where everyone says one word at a time.","Find five funny uses for an imaginary box.","Make a group statue representing the perfect holiday.","Invent a team greeting using only three moves.","Build a story where everyone adds exactly five words.","Choose an object and invent three new uses for it.","Create a group advert for a holiday on the Moon.","Count to 20 without deciding the speaking order.","Invent a mascot for the group and describe it.","Make a group statue representing “surprise”.","Together find five words that rhyme with “day”.","Create an original two-line chorus for your team.","Invent a sport that is played without a ball.","Take turns describing one part of an imaginary castle.","Choose three objects and create a story connecting them.","Find a creative solution for a spaceship with no windows.","Invent a menu for a restaurant for aliens.","Create an imaginary group photo for an album cover.","Make a list of five things that would make a perfect day.","Invent a language with three words and translate a sentence.","Name an imaginary island and describe it.","Build a story where everyone adds a sound and a sentence.","Create a four-step dance that is easy to repeat.","Imagine a festival and decide on three attractions.","Invent a funny award that everyone can win.","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+know:{ro:["Dacă ar putea învăța instantaneu o abilitate, ce ar alege prietenul din stânga?","Ce destinație ar alege prietenul din dreapta pentru o excursie?","Ce talent ascuns crezi că are persoana din fața ta?","Ce personaj fictiv ar alege prietenul tău ca partener de echipă?","Ce melodie veselă ar pune prietenul tău la începutul unei petreceri?","Ce anotimp ar alege prietenul din stânga pentru o vacanță?","Ce abilitate artistică ar vrea să încerce persoana din dreapta?","Ce animal ar alege prietenul tău ca mascotă?","Ce desert ar comanda persoana din fața ta?","Ce superputere ar folosi prietenul tău pentru o zi?","Ce destinație imaginară ar vizita persoana din stânga?","Ce instrument muzical ar încerca prietenul tău să învețe?","Ce animal ar reprezenta cel mai bine energia persoanei din dreapta?","Ce temă ar alege prietenul tău pentru o petrecere?","Ce fel de joc ar prefera persoana din fața ta?","Ce obiect ar lua prietenul tău într-o aventură?","Ce anotimp se potrivește cel mai bine persoanei din dreapta?","Ce talent ar vrea să poată învăța instantaneu prietenul tău?","Ce gust de înghețată ar alege persoana din stânga?","Ce rol ar avea prietenul tău într-o echipă de exploratori?","Ce animal fantastic ar alege persoana din fața ta?","Ce tip de vacanță ar prefera prietenul tău: oraș sau natură?","Ce melodie ar pune persoana din stânga pentru un moment festiv?","Ce invenție ar crea prietenul tău dacă ar putea?","Ce personaj de animație ar invita persoana din dreapta la cină?","Ce activitate nouă ar încerca persoana din fața ta?","Ce obiect ar descrie cel mai bine stilul de umor al prietenului tău?","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["If they could instantly learn one skill, what would the player on your left choose?","What destination would the player on your right choose for a trip?","What hidden talent do you think the person opposite has?","Which fictional character would your friend choose as a teammate?","What upbeat song would your friend play to start a party?","Which season would the player on your left choose for a holiday?","What artistic skill would the player on your right like to try?","Which animal would your friend choose as a mascot?","Which dessert would the person opposite you order?","Which superpower would your friend use for one day?","Which imaginary destination would the player on your left visit?","Which musical instrument would your friend try to learn?","Which animal best represents the energy of the player on your right?","What theme would your friend choose for a party?","What kind of game would the person opposite you prefer?","What object would your friend take on an adventure?","Which season suits the player on your right best?","What talent would your friend want to learn instantly?","Which ice cream flavour would the player on your left choose?","What role would your friend have in a team of explorers?","Which fantasy animal would the person opposite you choose?","Which holiday would your friend prefer: city or nature?","What song would the player on your left play for a celebration?","What invention would your friend create if they could?","Which animated character would the player on your right invite to dinner?","What new activity would the person opposite you try?","What object best describes your friend's sense of humour?","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+mind:{ro:["Alege un prieten. Ghicește: preferă muntele sau marea?","Alege un prieten. Ghicește ce ar alege: teleportare sau călătorie în timp?","Alege un prieten. Ghicește ce ar prefera: să gătească sau să inventeze un joc?","Alege un prieten. Ghicește: răsărit sau apus?","Alege un prieten. Ghicește ce ar alege: o zi fără internet sau o zi fără dulciuri?","Alege un prieten: ar prefera să poată zbura sau să respire sub apă?","Alege un prieten: pizza sau paste?","Alege un prieten: răsărit sau noapte înstelată?","Alege un prieten: să exploreze o peșteră sau un castel?","Alege un prieten: să aibă un dragon mic sau un robot ajutor?","Alege un prieten: să călătorească în trecut sau în viitor?","Alege un prieten: să locuiască lângă mare sau lângă munți?","Alege un prieten: să poată vorbi cu animalele sau cu plantele?","Alege un prieten: să aibă o bibliotecă secretă sau o cameră de jocuri?","Alege un prieten: să fie expert în magie sau în invenții?","Alege un prieten: să primească o hartă misterioasă sau o cheie misterioasă?","Alege un prieten: să poată opri timpul sau să-l încetinească?","Alege un prieten: să cânte perfect sau să danseze perfect?","Alege un prieten: să aibă o casă în copac sau o căsuță pe barcă?","Alege un prieten: să descopere o planetă sau o specie nouă?","Alege un prieten: să poată teleporta obiecte sau să le micșoreze?","Alege un prieten: să participe la un concurs de talente sau la o vânătoare de comori?","Alege un prieten: să aibă mereu vreme perfectă sau muzica perfectă?","Alege un prieten: să poată inventa o aromă sau o culoare nouă?","Alege un prieten: să viziteze o junglă sau un oraș futurist?","Alege un prieten: să primească un robot personal sau o bicicletă zburătoare?","Alege un prieten: să fie ghid într-un muzeu magic sau într-o navă spațială?","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["Pick a friend. Guess: mountains or the sea?","Pick a friend. Guess: teleportation or time travel?","Pick a friend. Guess: cooking or inventing a game?","Pick a friend. Guess: sunrise or sunset?","Pick a friend. Guess: a day without internet or a day without sweets?","Pick a friend: would they rather fly or breathe underwater?","Pick a friend: pizza or pasta?","Pick a friend: sunrise or a starry night?","Pick a friend: explore a cave or a castle?","Pick a friend: have a tiny dragon or a helper robot?","Pick a friend: travel to the past or the future?","Pick a friend: live by the sea or near mountains?","Pick a friend: talk to animals or plants?","Pick a friend: have a secret library or a game room?","Pick a friend: be an expert in magic or inventions?","Pick a friend: receive a mysterious map or a mysterious key?","Pick a friend: stop time or slow it down?","Pick a friend: sing perfectly or dance perfectly?","Pick a friend: have a treehouse or a little houseboat?","Pick a friend: discover a planet or a new species?","Pick a friend: teleport objects or shrink them?","Pick a friend: enter a talent show or a treasure hunt?","Pick a friend: always have perfect weather or perfect music?","Pick a friend: invent a new flavour or a new colour?","Pick a friend: visit a jungle or a futuristic city?","Pick a friend: get a personal robot or a flying bicycle?","Pick a friend: guide visitors through a magic museum or a spaceship?","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+story:{ro:["Într-o dimineață, grupul vostru a primit o hartă misterioasă...","Totul a început când un porumbel a adus o invitație aurie...","Într-o zi, ați descoperit o ușă care nu fusese acolo înainte...","Când ceasul a bătut de trei ori, toate obiectele au început să vorbească...","Aventura voastră a început cu o valiză care avea propriile planuri...","Într-o zi, ați găsit o hartă desenată pe spatele unei fotografii...","Un lift v-a dus la un etaj care nu apărea pe butoane...","În cutia poștală a apărut o scrisoare de la voi din viitor...","Un nor mic a început să vă urmeze peste tot...","Ați primit invitație la inaugurarea unui muzeu al lucrurilor pierdute...","În mijlocul parcului a apărut o scară spre cer...","Un ceas vechi a început să numere invers fără motiv...","Ați descoperit că umbrele voastre au personalități diferite...","Un tren fără destinație v-a invitat la bord...","O carte goală a început să scrie singură povestea voastră...","Într-o dimineață, toate indicatoarele arătau spre aceeași cafenea...","Un pachet misterios conținea o singură sămânță luminoasă...","Ați găsit un buton pe care scria «Apasă doar dacă ești curios»...","Un peștișor a început să vă dea indicații foarte precise...","Într-o seară, stelele au format inițialele grupului vostru...","Ați intrat într-un magazin în care se vindeau amintiri...","O pereche de pantofi a apărut la ușă cu un bilet: «Urmați-mă»...","Ați descoperit o insulă care își schimba locul în fiecare oră...","Un radio vechi transmitea știri despre aventurile voastre de mâine...","Un porumbel v-a înmânat o medalie și a plecat fără explicații...","Ați găsit o ușă minusculă într-un copac uriaș...","Toate obiectele din cameră au votat să plece în vacanță...","Inventați o variantă nouă pentru o activitate obișnuită. (varianta 1)","Alegeți un obiect și imaginați-i o poveste secretă. (varianta 2)","Descrieți o situație obișnuită ca pe o aventură epică. (varianta 3)"],en:["One morning, your group received a mysterious map...","It all began when a pigeon delivered a golden invitation...","One day, you discovered a door that had never been there before...","When the clock struck three, every object started talking...","Your adventure began with a suitcase that had plans of its own...","One day, you found a map drawn on the back of a photograph...","An elevator took you to a floor that was not on its buttons...","A letter from your future selves appeared in the mailbox...","A tiny cloud started following you everywhere...","You were invited to the opening of a museum of lost things...","A staircase to the sky appeared in the middle of the park...","An old clock began counting backwards for no reason...","You discovered that your shadows had different personalities...","A train with no destination invited you aboard...","A blank book began writing your story by itself...","One morning, every sign pointed to the same café...","A mysterious package contained a single glowing seed...","You found a button labelled “Press only if you're curious”...","A little fish began giving you very precise directions...","One evening, the stars formed your group's initials...","You entered a shop that sold memories...","A pair of shoes appeared at the door with a note: “Follow me”...","You discovered an island that moved every hour...","An old radio broadcast news about your adventures tomorrow...","A pigeon handed you a medal and left without explanation...","You found a tiny door in a giant tree...","Every object in the room voted to go on holiday...","Invent a new version of an everyday activity. (version 1)","Choose an object and imagine its secret story. (version 2)","Describe an ordinary situation as an epic adventure. (version 3)"]},
+ impostor:{ro:["Cuvântul secret: CASTEL", "Cuvântul secret: CURCUBEU", "Cuvântul secret: PIZZA", "Cuvântul secret: PENGUIN", "Cuvântul secret: BICICLETĂ", "Cuvântul secret: PLANETĂ", "Cuvântul secret: ÎNGHEȚATĂ", "Cuvântul secret: BUSOLĂ", "Cuvântul secret: BALON", "Cuvântul secret: DINOZAUR", "Cuvântul secret: BIBLIOTECĂ", "Cuvântul secret: FULGER", "Cuvântul secret: HAMAC", "Cuvântul secret: ROBOT", "Cuvântul secret: FLOARE", "Cuvântul secret: TREN", "Cuvântul secret: PIRAT", "Cuvântul secret: TELESCOP", "Cuvântul secret: FAR", "Cuvântul secret: PĂDURE", "Cuvântul secret: TORT", "Cuvântul secret: RACHETĂ", "Cuvântul secret: DELFIN", "Cuvântul secret: CASCADĂ", "Cuvântul secret: CORT", "Cuvântul secret: COMETĂ", "Cuvântul secret: TAMBURINĂ", "Cuvântul secret: MORCOV", "Cuvântul secret: AVION", "Cuvântul secret: INSULĂ"],en:["Secret word: CASTLE", "Secret word: RAINBOW", "Secret word: PIZZA", "Secret word: PINGUIN", "Secret word: BICYCLE", "Secret word: PLANET", "Secret word: ICE CREAM", "Secret word: COMPASS", "Secret word: BALLOON", "Secret word: DINOSAUR", "Secret word: LIBRARY", "Secret word: LIGHTNING", "Secret word: HAMMOCK", "Secret word: ROBOT", "Secret word: FLOWER", "Secret word: TRAIN", "Secret word: PIRATE", "Secret word: TELESCOPE", "Secret word: LIGHTHOUSE", "Secret word: FOREST", "Secret word: CAKE", "Secret word: ROCKET", "Secret word: DOLPHIN", "Secret word: WATERFALL", "Secret word: TENT", "Secret word: COMET", "Secret word: TAMBOURINE", "Secret word: CARROT", "Secret word: AIRPLANE", "Secret word: ISLAND"]}
+};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active",s.id===id));window.scrollTo(0,0)}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{let k=el.dataset.i18n;if(T[lang][k])el.textContent=T[lang][k]});$("langBtn").textContent=lang==="ro"?"RO / EN":"EN / RO";$("playerName").placeholder=lang==="ro"?"Numele tău":"Your name";renderPlayers();renderModes();if($("roundChoices").children.length)renderRounds()}
+$("langBtn").onclick=()=>{lang=lang==="ro"?"en":"ro";if(modeId==="secret"){quizCategory=null;quizQuestion=null;quizQuestionPool=[];quizAnswered=false}applyLang();if($("game").classList.contains("active"))renderGame()};
+function renderPlayers(){const list=$("playerList");list.innerHTML="";players.forEach((p,i)=>{let d=document.createElement("div");d.className="player";d.innerHTML=`<span>${i+1}. ${escapeHtml(p)}</span><button aria-label="Remove player" data-remove="${i}">×</button>`;list.append(d)});$("playerCount").textContent=`${players.length} / 15`;$("playersDone").disabled=players.length<2;$("playerProgress").style.width=Math.min(players.length/2,1)*100+"%";$("playerPrompt").textContent=players.length<15?tr("playerPrompt",{n:players.length+1}):"✓";list.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{players.splice(+b.dataset.remove,1);localStorage.setItem("nmb_players",JSON.stringify(players));renderPlayers()})}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addPlayer(){let v=$("playerName").value.trim();if(!v||players.length>=15)return;players.push(v);localStorage.setItem("nmb_players",JSON.stringify(players));$("playerName").value="";renderPlayers()}
+$("addPlayer").onclick=addPlayer;$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+$("startBtn").onclick=()=>show("players");$("playersDone").onclick=()=>{if(players.length<2)return;show("modes")};
+function renderRounds(){let c=$("roundChoices");c.innerHTML="";let label=document.createElement("label");label.className="small";label.textContent=lang==="ro"?"NUMĂR DE RUNDE (1–100)":"NUMBER OF ROUNDS (1–100)";let input=document.createElement("input");input.className="field";input.type="number";input.min="1";input.max="100";input.step="1";input.value=roundCount;input.setAttribute("aria-label",label.textContent);input.oninput=()=>{let n=Number(input.value);if(Number.isInteger(n)&&n>=1&&n<=100)roundCount=n;$("roundInfo").textContent=tr("roundInfo",{n:roundCount})};c.append(label,input);$("roundInfo").textContent=tr("roundInfo",{n:roundCount})}
+$("roundsDone").onclick=()=>{round=0;quizCategory=null;quizScores=Object.fromEntries(players.map(p=>[p,0]));quizQuestion=null;quizQuestionPool=[];quizAnswered=false;show("game");nextQuestion()};
+function renderModes(){let grid=$("modeGrid");grid.innerHTML="";modes.forEach((m,i)=>{let b=document.createElement("button");b.className="mode"+(modeId===m.id?" selected":"");b.style.setProperty("--mode",m.color);b.innerHTML=`<span class="num">0${i+1} / MODE</span><strong>${m[lang][0]}</strong><small>${m[lang][1]}</small><span class="mark">✓</span>`;b.onclick=()=>{modeId=m.id;renderModes();$("modeDone").disabled=false};grid.append(b)});$("modeDone").disabled=!modeId}
+$("modeDone").onclick=()=>{if(!modeId)return;show("rounds")};
+function randomFrom(a){return a[Math.floor(Math.random()*a.length)]}
+function nextQuestion(){if(modeId==="impostor"){startImpostor();return}if(modeId==="secret"){if(!quizCategory){renderGame();return}if(round>=roundCount){showQuizFinish();return}renderGame();return}if(round>=roundCount){show("finish");return}round++;turn=0;votes=[];answers=[];modePhase="play";
+if(modeId==="likely")currentQuestion=randomFrom(bank.likely[lang]);
+if(modeId==="secret")currentQuestion=randomFrom(bank.secret[lang]);
+if(modeId==="chaos"){let pool=[...bank.laugh[lang],...bank.act[lang],...bank.team[lang]];let base=randomFrom(pool);let n=players.length;let prefix=n===2?(lang==="ro"?"DOI JUCĂTORI":"TWO PLAYERS"):n<=4?(lang==="ro"?"PROVOCARE DE GRUP":"SMALL GROUP"):n<=8?(lang==="ro"?"PROVOCARE PENTRU TOȚI":"WHOLE GROUP"):(lang==="ro"?"HAOS ÎN ECHIPĂ":"TEAM CHAOS");currentQuestion=prefix+" — "+base}
+
+renderGame()}
+function renderGame(){let m=modes.find(x=>x.id===modeId);document.documentElement.style.setProperty("--accent",m?.color||"#c5a6ff");$("gameModeTag").textContent=m[lang][0];$("roundLabel").textContent=String(round).padStart(2,"0")+" / "+String(roundCount).padStart(2,"0");$("gameProgress").style.width=(round/roundCount*100)+"%";$("questionText").textContent=currentQuestion;$("questionType").textContent=(modeId==="chaos"?"CHAOS CHALLENGE":"THE QUESTION");let inter=$("gameInteraction"),actions=$("gameActions");inter.innerHTML="";actions.innerHTML="";if(modeId==="likely"||modeId==="secret")renderVoting(inter,actions);else if(modeId==="chaos")renderChaos(inter,actions);}
+function renderVoting(inter,actions){$("turnLabel").textContent=tr("yourTurn",{name:players[turn]||""});let p=document.createElement("p");p.className="turn";p.textContent=modeId==="likely"?tr("voteFor"):(lang==="ro"?"Alege varianta care ți se potrivește.":"Choose the option that fits you.");inter.append(p);let opts=document.createElement("div");opts.className="options";let choices=modeId==="likely"?players:tr("secretOptions");choices.forEach(choice=>{let b=document.createElement("button");b.className="option";b.textContent=choice;b.onclick=()=>{votes.push({player:players[turn],choice});turn++;if(turn<players.length)renderGame();else showVoteResult()};opts.append(b)});inter.append(opts)}
+function showVoteResult(){let inter=$("gameInteraction"),actions=$("gameActions");inter.innerHTML="";actions.innerHTML="";$("turnLabel").textContent=tr("result");let box=document.createElement("div");box.className="reveal";let tally={};votes.forEach(v=>tally[v.choice]=(tally[v.choice]||0)+1);let max=Math.max(...Object.values(tally));let winners=Object.keys(tally).filter(k=>tally[k]===max);box.innerHTML=`<strong>${escapeHtml(winners.join(", "))}</strong><p>${max} ${lang==="ro"?"vot(uri)":"vote(s)"}</p>`;inter.append(box);let b=document.createElement("button");b.className="btn";b.textContent=tr("next");b.onclick=nextQuestion;actions.append(b)}
+function renderChaos(inter,actions){$("turnLabel").textContent=tr("chaosFor",{n:players.length});let box=document.createElement("div");box.className="reveal";box.innerHTML=`<strong>🎭 ${players.length} ${lang==="ro"?"jucători":"players"}</strong><p>${players.length===2?(lang==="ro"?"Faceți provocarea pe rând, fiecare având o încercare.":"Take turns; each player gets a try."):players.length<=4?(lang==="ro"?"Toți participă pe rând sau colaborează.":"Everyone takes turns or works together."):players.length<=8?(lang==="ro"?"Împărțiți-vă spontan în două echipe.":"Split spontaneously into two teams."): (lang==="ro"?"Formați echipe mici și combinați rezultatele.":"Form small teams and combine your results.")}</p>`;inter.append(box);let b=document.createElement("button");b.className="btn";b.textContent=tr("next");b.onclick=nextQuestion;actions.append(b)}
+function startImpostor(){round=1;turn=0;votes=[];alive=players.map((_,i)=>i);impostorIndex=Math.floor(Math.random()*players.length);let words=bank.impostor[lang];let secret=randomFrom(words);impostorWord=secret.replace(lang==="ro"?"Cuvântul secret: ":"Secret word: ","");modePhase="role";renderGame()}
+function renderImpostor(inter,actions){inter.innerHTML="";actions.innerHTML="";$("roundLabel").textContent=lang==="ro"?"PARTY MYSTERY":"PARTY MYSTERY";$("gameProgress").style.width="100%";
+if(modePhase==="role"||modePhase==="shown"){let p=players[turn];$("turnLabel").textContent=tr("yourTurn",{name:p});let card=document.createElement("div");card.className="reveal";card.style.minHeight="180px";card.innerHTML=modePhase==="role"?`<strong>🔒 ${escapeHtml(p)}</strong><p>${tr("revealRole")}</p>`:(turn===impostorIndex?`<strong style="font-size:24px">🕵️ ${lang==="ro"?"EȘTI IMPOSTORUL":"YOU ARE THE IMPOSTOR"}</strong><p>${lang==="ro"?"Încearcă să descoperi cuvântul din indicii.":"Work out the secret word from the clues."}</p>`:`<strong>${lang==="ro"?"CUVÂNTUL SECRET":"SECRET WORD"}</strong><p style="font-size:30px;font-weight:900">${escapeHtml(impostorWord)}</p><p>${tr("clue")}</p>`);inter.append(card);let reveal=()=>{modePhase="shown";renderGame()};let hide=()=>{if(turn<players.length-1){turn++;modePhase="role";renderGame()}else{modePhase="clues";turn=0;renderGame()}};let b=document.createElement("button");b.className="btn";b.textContent=modePhase==="role"?(lang==="ro"?"Arată rolul":"Reveal role"):(turn<players.length-1?(lang==="ro"?"Ascunde și pasează":"Hide & pass"):(lang==="ro"?"Începe jocul":"Start game"));b.onclick=modePhase==="role"?reveal:hide;actions.append(b);return}
+if(modePhase==="clues"){let name=players[alive[turn%alive.length]];$("turnLabel").textContent=tr("begin",{name});let box=document.createElement("div");box.className="reveal";box.innerHTML=`<strong>💬 ${escapeHtml(name)}</strong><p>${tr("clue")}</p><p>${lang==="ro"?"După ce fiecare a dat un indiciu, oricine poate porni votarea.":"After everyone gives a clue, anyone can start a vote."}</p>`;inter.append(box);let b=document.createElement("button");b.className="btn";b.textContent=tr("vote");b.onclick=()=>{modePhase="voting";voterIndex=0;votes=[];renderGame()};actions.append(b);return}
+if(modePhase==="voting"){let p=alive[voterIndex];$("turnLabel").textContent=tr("yourTurn",{name:players[p]});let box=document.createElement("div");box.className="reveal";box.textContent=tr("votePrivate");inter.append(box);let opts=document.createElement("div");opts.className="options";alive.filter(i=>i!==p).forEach(i=>{let b=document.createElement("button");b.className="option";b.textContent=players[i];b.onclick=()=>{votes.push(i);voterIndex++;if(voterIndex<alive.length)renderGame();else{modePhase="voteResult";renderGame()}};opts.append(b)});inter.append(opts);return}
+if(modePhase==="voteResult"){let tally={};votes.forEach(i=>tally[i]=(tally[i]||0)+1);let max=Math.max(...Object.values(tally));let leaders=Object.keys(tally).filter(k=>tally[k]===max).map(Number);accusedIndex=leaders.length===1?leaders[0]:-1;$("turnLabel").textContent=tr("voteResult");let box=document.createElement("div");box.className="reveal";box.innerHTML=accusedIndex<0?(lang==="ro"?"Egalitate! Nimeni nu este eliminat.":"Tie! Nobody is eliminated."):`<strong>${escapeHtml(players[accusedIndex])}</strong><p>${tr("accused")}</p><p>${tr("survivors")}: ${alive.length-1}</p>`;inter.append(box);let b=document.createElement("button");b.className="btn";b.textContent=lang==="ro"?"Dezvăluie rolul":"Reveal role";b.onclick=()=>{if(accusedIndex===impostorIndex){modePhase="guess";renderGame()}else{if(accusedIndex>=0)alive=alive.filter(i=>i!==accusedIndex);if(alive.length<=3){modePhase="impostorWin"}else{modePhase="clues"}renderGame()}};actions.append(b);return}
+if(modePhase==="guess"){let box=document.createElement("div");box.className="reveal";box.innerHTML=`<strong>🕵️ ${escapeHtml(players[impostorIndex])}</strong><p>${lang==="ro"?"Ai fost identificat! Mai ai o șansă să ghicești cuvântul secret.":"You were identified! One last chance to guess the secret word."}</p>`;let input=document.createElement("input");input.className="field";input.placeholder=tr("guess");inter.append(box,input);let b=document.createElement("button");b.className="btn";b.textContent=tr("submit");b.onclick=()=>{modePhase=input.value.trim().toLocaleLowerCase()===impostorWord.toLocaleLowerCase()?"impostorWin":"groupWin";renderGame()};actions.append(b);return}
+let won=modePhase==="impostorWin";$("turnLabel").textContent=won?tr("impostorWins"):tr("groupWins");let box=document.createElement("div");box.className="reveal";box.innerHTML=`<div class="confetti" aria-hidden="true">🎉 ✨ 🎊 ✨ 🎉</div><strong style="font-size:25px">${won?"🏆":"🎉"} ${won?tr("impostorWins"):tr("groupWins")}</strong><p>${escapeHtml(players[impostorIndex])} · ${escapeHtml(impostorWord)}</p>`;inter.append(box);let b=document.createElement("button");b.className="btn";b.textContent=tr("restart");b.onclick=()=>{startImpostor()};actions.append(b)}
+
+const quizCategories={
+ro:{
+"Geografie":[
+{d:1,q:"Care este capitala Portugaliei?",o:["Lisabona", "Porto", "Madrid", "Roma"],a:0},
+{d:1,q:"Alege răspunsul corect: Care este capitala Portugaliei?",o:["Porto", "Madrid", "Roma", "Lisabona"],a:3},
+{d:2,q:"Ce fluviu traversează Budapesta?",o:["Rinul", "Sena", "Tamisa", "Dunărea"],a:3},
+{d:2,q:"Alege răspunsul corect: Ce fluviu traversează Budapesta?",o:["Sena", "Tamisa", "Dunărea", "Rinul"],a:2},
+{d:3,q:"Care este cel mai mare ocean?",o:["Oceanul Indian", "Oceanul Arctic", "Oceanul Pacific", "Oceanul Atlantic"],a:2},
+{d:3,q:"Alege răspunsul corect: Care este cel mai mare ocean?",o:["Oceanul Arctic", "Oceanul Pacific", "Oceanul Atlantic", "Oceanul Indian"],a:1},
+{d:1,q:"În ce țară se află Machu Picchu?",o:["Bolivia", "Peru", "Chile", "Mexic"],a:1},
+{d:1,q:"Alege răspunsul corect: În ce țară se află Machu Picchu?",o:["Peru", "Chile", "Mexic", "Bolivia"],a:0},
+{d:2,q:"Care este capitala Japoniei?",o:["Tokyo", "Kyoto", "Osaka", "Seul"],a:0},
+{d:2,q:"Alege răspunsul corect: Care este capitala Japoniei?",o:["Kyoto", "Osaka", "Seul", "Tokyo"],a:3},
+{d:3,q:"Ce munți separă în mare parte Franța de Spania?",o:["Alpii", "Carpații", "Apeninii", "Pirineii"],a:3},
+{d:3,q:"Alege răspunsul corect: Ce munți separă în mare parte Franța de Spania?",o:["Carpații", "Apeninii", "Pirineii", "Alpii"],a:2},
+{d:1,q:"Care este cel mai lung fluviu din Europa?",o:["Rinul", "Sena", "Volga", "Dunărea"],a:2},
+{d:1,q:"Alege răspunsul corect: Care este cel mai lung fluviu din Europa?",o:["Sena", "Volga", "Dunărea", "Rinul"],a:1},
+{d:2,q:"În ce țară se află orașul Marrakech?",o:["Algeria", "Maroc", "Egipt", "Tunisia"],a:1},
+{d:2,q:"Alege răspunsul corect: În ce țară se află orașul Marrakech?",o:["Maroc", "Egipt", "Tunisia", "Algeria"],a:0},
+{d:3,q:"Care este capitala Canadei?",o:["Ottawa", "Toronto", "Vancouver", "Montreal"],a:0},
+{d:3,q:"Alege răspunsul corect: Care este capitala Canadei?",o:["Toronto", "Vancouver", "Montreal", "Ottawa"],a:3},
+{d:1,q:"Ce deșert se întinde în nordul Africii?",o:["Gobi", "Atacama", "Kalahari", "Sahara"],a:3},
+{d:1,q:"Alege răspunsul corect: Ce deșert se întinde în nordul Africii?",o:["Atacama", "Kalahari", "Sahara", "Gobi"],a:2},
+{d:2,q:"Pe ce continent se află Kenya?",o:["America de Sud", "Europa", "Africa", "Asia"],a:2},
+{d:2,q:"Alege răspunsul corect: Pe ce continent se află Kenya?",o:["Europa", "Africa", "Asia", "America de Sud"],a:1},
+{d:3,q:"Care este capitala Australiei?",o:["Perth", "Canberra", "Sydney", "Melbourne"],a:1},
+{d:3,q:"Alege răspunsul corect: Care este capitala Australiei?",o:["Canberra", "Sydney", "Melbourne", "Perth"],a:0},
+{d:1,q:"Ce mare se află între Europa și Africa?",o:["Marea Mediterană", "Marea Baltică", "Marea Nordului", "Marea Neagră"],a:0},
+{d:1,q:"Alege răspunsul corect: Ce mare se află între Europa și Africa?",o:["Marea Baltică", "Marea Nordului", "Marea Neagră", "Marea Mediterană"],a:3},
+{d:2,q:"În ce țară se află Taj Mahal?",o:["Pakistan", "Nepal", "Bangladesh", "India"],a:3},
+{d:2,q:"Alege răspunsul corect: În ce țară se află Taj Mahal?",o:["Nepal", "Bangladesh", "India", "Pakistan"],a:2},
+{d:3,q:"Care este cel mai înalt munte din lume?",o:["Kilimanjaro", "Mont Blanc", "Everest", "K2"],a:2},
+{d:3,q:"Alege răspunsul corect: Care este cel mai înalt munte din lume?",o:["Mont Blanc", "Everest", "K2", "Kilimanjaro"],a:1},
+{d:1,q:"Ce țară are forma unei cizme?",o:["Portugalia", "Italia", "Grecia", "Croația"],a:1},
+{d:1,q:"Alege răspunsul corect: Ce țară are forma unei cizme?",o:["Italia", "Grecia", "Croația", "Portugalia"],a:0},
+{d:2,q:"Care este capitala Egiptului?",o:["Cairo", "Alexandria", "Giza", "Luxor"],a:0},
+{d:2,q:"Alege răspunsul corect: Care este capitala Egiptului?",o:["Alexandria", "Giza", "Luxor", "Cairo"],a:3},
+{d:3,q:"Ce strâmtoare leagă Marea Neagră de Marea Marmara?",o:["Gibraltar", "Bering", "Dover", "Bosfor"],a:3},
+{d:3,q:"Alege răspunsul corect: Ce strâmtoare leagă Marea Neagră de Marea Marmara?",o:["Bering", "Dover", "Bosfor", "Gibraltar"],a:2},
+{d:1,q:"În ce țară se află fiordurile Geiranger?",o:["Islanda", "Finlanda", "Norvegia", "Suedia"],a:2},
+{d:1,q:"Alege răspunsul corect: În ce țară se află fiordurile Geiranger?",o:["Finlanda", "Norvegia", "Suedia", "Islanda"],a:1},
+{d:2,q:"Care este capitala Braziliei?",o:["Salvador", "Brasília", "Rio de Janeiro", "São Paulo"],a:1},
+{d:2,q:"Alege răspunsul corect: Care este capitala Braziliei?",o:["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"],a:0},
+{d:3,q:"Ce lac este cel mai adânc din lume?",o:["Baikal", "Victoria", "Superior", "Titicaca"],a:0},
+{d:3,q:"Alege răspunsul corect: Ce lac este cel mai adânc din lume?",o:["Victoria", "Superior", "Titicaca", "Baikal"],a:3},
+{d:1,q:"În ce țară se află orașul Dubrovnik?",o:["Serbia", "Slovenia", "Albania", "Croația"],a:3},
+{d:1,q:"Alege răspunsul corect: În ce țară se află orașul Dubrovnik?",o:["Slovenia", "Albania", "Croația", "Serbia"],a:2},
+{d:2,q:"Care este capitala Islandei?",o:["Helsinki", "Copenhaga", "Reykjavík", "Oslo"],a:2},
+{d:2,q:"Alege răspunsul corect: Care este capitala Islandei?",o:["Copenhaga", "Reykjavík", "Oslo", "Helsinki"],a:1},
+{d:3,q:"Ce ocean se află la estul Africii?",o:["Oceanul Atlantic", "Oceanul Indian", "Oceanul Pacific", "Oceanul Arctic"],a:1},
+{d:3,q:"Alege răspunsul corect: Ce ocean se află la estul Africii?",o:["Oceanul Indian", "Oceanul Pacific", "Oceanul Arctic", "Oceanul Atlantic"],a:0},
+{d:1,q:"În ce țară se află Transilvania?",o:["România", "Ungaria", "Bulgaria", "Serbia"],a:0},
+{d:1,q:"Alege răspunsul corect: În ce țară se află Transilvania?",o:["Ungaria", "Bulgaria", "Serbia", "România"],a:3}
+],
+"Filme și seriale":[
+{d:1,q:"Cine a regizat filmul „Titanic” din 1997?",o:["James Cameron", "Steven Spielberg", "Christopher Nolan", "Ridley Scott"],a:0},
+{d:1,q:"Alege răspunsul corect: Cine a regizat filmul „Titanic” din 1997?",o:["Steven Spielberg", "Christopher Nolan", "Ridley Scott", "James Cameron"],a:3},
+{d:2,q:"Cum se numește școala de magie din Harry Potter?",o:["Nevermore", "Narnia", "Camelot", "Hogwarts"],a:3},
+{d:2,q:"Alege răspunsul corect: Cum se numește școala de magie din Harry Potter?",o:["Narnia", "Camelot", "Hogwarts", "Nevermore"],a:2},
+{d:3,q:"În ce serial apare orașul Hawkins?",o:["Dark", "The Crown", "Stranger Things", "Wednesday"],a:2},
+{d:3,q:"Alege răspunsul corect: În ce serial apare orașul Hawkins?",o:["The Crown", "Stranger Things", "Wednesday", "Dark"],a:1},
+{d:1,q:"Cine îl interpretează pe Iron Man în universul cinematografic Marvel?",o:["Mark Ruffalo", "Robert Downey Jr.", "Chris Evans", "Chris Hemsworth"],a:1},
+{d:1,q:"Alege răspunsul corect: Cine îl interpretează pe Iron Man în universul cinematografic Marvel?",o:["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"],a:0},
+{d:2,q:"Cum se numește leul din „Regele Leu”?",o:["Simba", "Mufasa", "Scar", "Timon"],a:0},
+{d:2,q:"Alege răspunsul corect: Cum se numește leul din „Regele Leu”?",o:["Mufasa", "Scar", "Timon", "Simba"],a:3},
+{d:3,q:"Ce familie este în centrul serialului „The Crown”?",o:["Familia Stark", "Familia Shelby", "Familia Bridgerton", "Familia regală britanică"],a:3},
+{d:3,q:"Alege răspunsul corect: Ce familie este în centrul serialului „The Crown”?",o:["Familia Shelby", "Familia Bridgerton", "Familia regală britanică", "Familia Stark"],a:2},
+{d:1,q:"Cine a creat serialul animat „The Simpsons”?",o:["Trey Parker", "Mike Judge", "Matt Groening", "Seth MacFarlane"],a:2},
+{d:1,q:"Alege răspunsul corect: Cine a creat serialul animat „The Simpsons”?",o:["Mike Judge", "Matt Groening", "Seth MacFarlane", "Trey Parker"],a:1},
+{d:2,q:"În ce film apare personajul Jack Sparrow?",o:[" comoara națională", "Pirații din Caraibe", "Indiana Jones", "Mumia"],a:1},
+{d:2,q:"Alege răspunsul corect: În ce film apare personajul Jack Sparrow?",o:["Pirații din Caraibe", "Indiana Jones", "Mumia", " comoara națională"],a:0},
+{d:3,q:"Cum se numește planeta de origine a lui Superman?",o:["Krypton", "Tatooine", "Vulcan", "Pandora"],a:0},
+{d:3,q:"Alege răspunsul corect: Cum se numește planeta de origine a lui Superman?",o:["Tatooine", "Vulcan", "Pandora", "Krypton"],a:3},
+{d:1,q:"Cine a regizat „Pulp Fiction”?",o:["Martin Scorsese", "David Fincher", "Francis Ford Coppola", "Quentin Tarantino"],a:3},
+{d:1,q:"Alege răspunsul corect: Cine a regizat „Pulp Fiction”?",o:["David Fincher", "Francis Ford Coppola", "Quentin Tarantino", "Martin Scorsese"],a:2},
+{d:2,q:"Ce personaj spune „I am Groot”?",o:["Drax", "Star-Lord", "Groot", "Rocket"],a:2},
+{d:2,q:"Alege răspunsul corect: Ce personaj spune „I am Groot”?",o:["Star-Lord", "Groot", "Rocket", "Drax"],a:1},
+{d:3,q:"În ce oraș se desfășoară în principal serialul „Friends”?",o:["Boston", "New York", "Los Angeles", "Chicago"],a:1},
+{d:3,q:"Alege răspunsul corect: În ce oraș se desfășoară în principal serialul „Friends”?",o:["New York", "Los Angeles", "Chicago", "Boston"],a:0},
+{d:1,q:"Cum se numește școala din serialul „Wednesday”?",o:["Nevermore Academy", "Hogwarts", "Rydell High", "Sunnydale High"],a:0},
+{d:1,q:"Alege răspunsul corect: Cum se numește școala din serialul „Wednesday”?",o:["Hogwarts", "Rydell High", "Sunnydale High", "Nevermore Academy"],a:3},
+{d:2,q:"Cine a interpretat-o pe Hermione Granger în filmele Harry Potter?",o:["Emma Stone", "Keira Knightley", "Natalie Portman", "Emma Watson"],a:3},
+{d:2,q:"Alege răspunsul corect: Cine a interpretat-o pe Hermione Granger în filmele Harry Potter?",o:["Keira Knightley", "Natalie Portman", "Emma Watson", "Emma Stone"],a:2},
+{d:3,q:"Ce jucărie devine lider în „Toy Story”?",o:["Rex", "Slinky", "Woody", "Buzz Lightyear"],a:2},
+{d:3,q:"Alege răspunsul corect: Ce jucărie devine lider în „Toy Story”?",o:["Slinky", "Woody", "Buzz Lightyear", "Rex"],a:1},
+{d:1,q:"În ce serial este prezentat laboratorul Hawkins?",o:["Lost", "Stranger Things", "Breaking Bad", "Sherlock"],a:1},
+{d:1,q:"Alege răspunsul corect: În ce serial este prezentat laboratorul Hawkins?",o:["Stranger Things", "Breaking Bad", "Sherlock", "Lost"],a:0},
+{d:2,q:"Cine a regizat „Jurassic Park” din 1993?",o:["Steven Spielberg", "James Cameron", "Tim Burton", "Peter Jackson"],a:0},
+{d:2,q:"Alege răspunsul corect: Cine a regizat „Jurassic Park” din 1993?",o:["James Cameron", "Tim Burton", "Peter Jackson", "Steven Spielberg"],a:3},
+{d:3,q:"Ce fel de animal este Po din „Kung Fu Panda”?",o:["Tigru", "Urs brun", "Maimuță", "Panda"],a:3},
+{d:3,q:"Alege răspunsul corect: Ce fel de animal este Po din „Kung Fu Panda”?",o:["Urs brun", "Maimuță", "Panda", "Tigru"],a:2},
+{d:1,q:"Cum se numește regatul Elsei din „Frozen”?",o:["Agrabah", "Atlantica", "Arendelle", "Corona"],a:2},
+{d:1,q:"Alege răspunsul corect: Cum se numește regatul Elsei din „Frozen”?",o:["Atlantica", "Arendelle", "Corona", "Agrabah"],a:1},
+{d:2,q:"Cine este detectivul principal din serialul „Sherlock”?",o:["Sam Spade", "Sherlock Holmes", "Hercule Poirot", "Philip Marlowe"],a:1},
+{d:2,q:"Alege răspunsul corect: Cine este detectivul principal din serialul „Sherlock”?",o:["Sherlock Holmes", "Hercule Poirot", "Philip Marlowe", "Sam Spade"],a:0},
+{d:3,q:"În ce film apare orașul Gotham?",o:["Batman", "Avatar", "Gladiator", "Coco"],a:0},
+{d:3,q:"Alege răspunsul corect: În ce film apare orașul Gotham?",o:["Avatar", "Gladiator", "Coco", "Batman"],a:3},
+{d:1,q:"Cum se numește dragonul lui Hiccup în „How to Train Your Dragon”?",o:["Smaug", "Falkor", "Elliot", "Toothless"],a:3},
+{d:1,q:"Alege răspunsul corect: Cum se numește dragonul lui Hiccup în „How to Train Your Dragon”?",o:["Falkor", "Elliot", "Toothless", "Smaug"],a:2},
+{d:2,q:"Cine a jucat rolul principal în „Forrest Gump”?",o:["Matt Damon", "Leonardo DiCaprio", "Tom Hanks", "Brad Pitt"],a:2},
+{d:2,q:"Alege răspunsul corect: Cine a jucat rolul principal în „Forrest Gump”?",o:["Leonardo DiCaprio", "Tom Hanks", "Brad Pitt", "Matt Damon"],a:1},
+{d:3,q:"În ce serial apare personajul Eleven?",o:["The Umbrella Academy", "Stranger Things", "The Witcher", "The Mandalorian"],a:1},
+{d:3,q:"Alege răspunsul corect: În ce serial apare personajul Eleven?",o:["Stranger Things", "The Witcher", "The Mandalorian", "The Umbrella Academy"],a:0},
+{d:1,q:"Ce studio a produs filmul „Spirited Away”?",o:["Studio Ghibli", "Pixar", "DreamWorks", "Illumination"],a:0},
+{d:1,q:"Alege răspunsul corect: Ce studio a produs filmul „Spirited Away”?",o:["Pixar", "DreamWorks", "Illumination", "Studio Ghibli"],a:3}
+],
+"Literatură":[
+{d:1,q:"Cine a scris „Amintiri din copilărie”?",o:["Ion Creangă", "Mihai Eminescu", "Ioan Slavici", "Liviu Rebreanu"],a:0},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Amintiri din copilărie”?",o:["Mihai Eminescu", "Ioan Slavici", "Liviu Rebreanu", "Ion Creangă"],a:3},
+{d:2,q:"Cine a creat personajul Sherlock Holmes?",o:["Agatha Christie", "Jules Verne", "Charles Dickens", "Arthur Conan Doyle"],a:3},
+{d:2,q:"Alege răspunsul corect: Cine a creat personajul Sherlock Holmes?",o:["Jules Verne", "Charles Dickens", "Arthur Conan Doyle", "Agatha Christie"],a:2},
+{d:3,q:"Cine a scris romanul „Procesul”?",o:["Hermann Hesse", "Albert Camus", "Franz Kafka", "Thomas Mann"],a:2},
+{d:3,q:"Alege răspunsul corect: Cine a scris romanul „Procesul”?",o:["Albert Camus", "Franz Kafka", "Thomas Mann", "Hermann Hesse"],a:1},
+{d:1,q:"Cine este autorul romanului „Mândrie și prejudecată”?",o:["Mary Shelley", "Jane Austen", "Charlotte Brontë", "Emily Brontë"],a:1},
+{d:1,q:"Alege răspunsul corect: Cine este autorul romanului „Mândrie și prejudecată”?",o:["Jane Austen", "Charlotte Brontë", "Emily Brontë", "Mary Shelley"],a:0},
+{d:2,q:"Cine a scris „Micul Prinț”?",o:["Antoine de Saint-Exupéry", "Jules Verne", "Victor Hugo", "Albert Camus"],a:0},
+{d:2,q:"Alege răspunsul corect: Cine a scris „Micul Prinț”?",o:["Jules Verne", "Victor Hugo", "Albert Camus", "Antoine de Saint-Exupéry"],a:3},
+{d:3,q:"Cine a scris „Moromeții”?",o:["Liviu Rebreanu", "Camil Petrescu", "Mihail Sadoveanu", "Marin Preda"],a:3},
+{d:3,q:"Alege răspunsul corect: Cine a scris „Moromeții”?",o:["Camil Petrescu", "Mihail Sadoveanu", "Marin Preda", "Liviu Rebreanu"],a:2},
+{d:1,q:"Cine a creat personajul Hercule Poirot?",o:["Georges Simenon", "Raymond Chandler", "Agatha Christie", "Arthur Conan Doyle"],a:2},
+{d:1,q:"Alege răspunsul corect: Cine a creat personajul Hercule Poirot?",o:["Raymond Chandler", "Agatha Christie", "Arthur Conan Doyle", "Georges Simenon"],a:1},
+{d:2,q:"Cine a scris „Don Quijote”?",o:["Pablo Neruda", "Miguel de Cervantes", "Lope de Vega", "Federico García Lorca"],a:1},
+{d:2,q:"Alege răspunsul corect: Cine a scris „Don Quijote”?",o:["Miguel de Cervantes", "Lope de Vega", "Federico García Lorca", "Pablo Neruda"],a:0},
+{d:3,q:"Cine este autorul „Luceafărului”?",o:["Mihai Eminescu", "George Coșbuc", "Tudor Arghezi", "Lucian Blaga"],a:0},
+{d:3,q:"Alege răspunsul corect: Cine este autorul „Luceafărului”?",o:["George Coșbuc", "Tudor Arghezi", "Lucian Blaga", "Mihai Eminescu"],a:3},
+{d:1,q:"Cine a scris „1984”?",o:["Aldous Huxley", "Ray Bradbury", "H. G. Wells", "George Orwell"],a:3},
+{d:1,q:"Alege răspunsul corect: Cine a scris „1984”?",o:["Ray Bradbury", "H. G. Wells", "George Orwell", "Aldous Huxley"],a:2},
+{d:2,q:"Cine a scris „Romeo și Julieta”?",o:["Charles Dickens", "John Milton", "William Shakespeare", "Christopher Marlowe"],a:2},
+{d:2,q:"Alege răspunsul corect: Cine a scris „Romeo și Julieta”?",o:["John Milton", "William Shakespeare", "Christopher Marlowe", "Charles Dickens"],a:1},
+{d:3,q:"Cine este autorul romanului „Enigma Otiliei”?",o:["Hortensia Papadat-Bengescu", "George Călinescu", "Mihail Sadoveanu", "Liviu Rebreanu"],a:1},
+{d:3,q:"Alege răspunsul corect: Cine este autorul romanului „Enigma Otiliei”?",o:["George Călinescu", "Mihail Sadoveanu", "Liviu Rebreanu", "Hortensia Papadat-Bengescu"],a:0},
+{d:1,q:"Cine a scris „Cei trei muschetari”?",o:["Alexandre Dumas", "Victor Hugo", "Émile Zola", "Honoré de Balzac"],a:0},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Cei trei muschetari”?",o:["Victor Hugo", "Émile Zola", "Honoré de Balzac", "Alexandre Dumas"],a:3},
+{d:2,q:"Cine a scris „Frankenstein”?",o:["Bram Stoker", "Edgar Allan Poe", "H. P. Lovecraft", "Mary Shelley"],a:3},
+{d:2,q:"Alege răspunsul corect: Cine a scris „Frankenstein”?",o:["Edgar Allan Poe", "H. P. Lovecraft", "Mary Shelley", "Bram Stoker"],a:2},
+{d:3,q:"Cine a scris „Baltagul”?",o:["Liviu Rebreanu", "Marin Preda", "Mihail Sadoveanu", "Ion Creangă"],a:2},
+{d:3,q:"Alege răspunsul corect: Cine a scris „Baltagul”?",o:["Marin Preda", "Mihail Sadoveanu", "Ion Creangă", "Liviu Rebreanu"],a:1},
+{d:1,q:"Cine a scris „Marele Gatsby”?",o:["William Faulkner", "F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck"],a:1},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Marele Gatsby”?",o:["F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck", "William Faulkner"],a:0},
+{d:2,q:"Cine este autorul „Odiseei”?",o:["Homer", "Virgiliu", "Sofocle", "Euripide"],a:0},
+{d:2,q:"Alege răspunsul corect: Cine este autorul „Odiseei”?",o:["Virgiliu", "Sofocle", "Euripide", "Homer"],a:3},
+{d:3,q:"Cine a scris „Ion”?",o:["Marin Preda", "Camil Petrescu", "George Călinescu", "Liviu Rebreanu"],a:3},
+{d:3,q:"Alege răspunsul corect: Cine a scris „Ion”?",o:["Camil Petrescu", "George Călinescu", "Liviu Rebreanu", "Marin Preda"],a:2},
+{d:1,q:"Cine a scris „Alice în Țara Minunilor”?",o:["Roald Dahl", "Kenneth Grahame", "Lewis Carroll", "J. M. Barrie"],a:2},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Alice în Țara Minunilor”?",o:["Kenneth Grahame", "Lewis Carroll", "J. M. Barrie", "Roald Dahl"],a:1},
+{d:2,q:"Cine a scris „Crimă și pedeapsă”?",o:["Ivan Turgheniev", "Feodor Dostoievski", "Lev Tolstoi", "Anton Cehov"],a:1},
+{d:2,q:"Alege răspunsul corect: Cine a scris „Crimă și pedeapsă”?",o:["Feodor Dostoievski", "Lev Tolstoi", "Anton Cehov", "Ivan Turgheniev"],a:0},
+{d:3,q:"Cine a scris „Pădurea spânzuraților”?",o:["Liviu Rebreanu", "Mihail Sadoveanu", "Camil Petrescu", "Ioan Slavici"],a:0},
+{d:3,q:"Alege răspunsul corect: Cine a scris „Pădurea spânzuraților”?",o:["Mihail Sadoveanu", "Camil Petrescu", "Ioan Slavici", "Liviu Rebreanu"],a:3},
+{d:1,q:"Cine a scris „Cronicile din Narnia”?",o:["J. R. R. Tolkien", "Philip Pullman", "J. K. Rowling", "C. S. Lewis"],a:3},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Cronicile din Narnia”?",o:["Philip Pullman", "J. K. Rowling", "C. S. Lewis", "J. R. R. Tolkien"],a:2},
+{d:2,q:"Cine a scris „La răscruce de vânturi”?",o:["Jane Austen", "George Eliot", "Emily Brontë", "Charlotte Brontë"],a:2},
+{d:2,q:"Alege răspunsul corect: Cine a scris „La răscruce de vânturi”?",o:["George Eliot", "Emily Brontë", "Charlotte Brontë", "Jane Austen"],a:1},
+{d:3,q:"Cine a scris „Maitreyi”?",o:["Liviu Rebreanu", "Mircea Eliade", "Eugen Ionescu", "Emil Cioran"],a:1},
+{d:3,q:"Alege răspunsul corect: Cine a scris „Maitreyi”?",o:["Mircea Eliade", "Eugen Ionescu", "Emil Cioran", "Liviu Rebreanu"],a:0},
+{d:1,q:"Cine a scris „Bătrânul și marea”?",o:["Ernest Hemingway", "John Steinbeck", "Herman Melville", "Jack London"],a:0},
+{d:1,q:"Alege răspunsul corect: Cine a scris „Bătrânul și marea”?",o:["John Steinbeck", "Herman Melville", "Jack London", "Ernest Hemingway"],a:3}
+],
+"Istorie":[
+{d:1,q:"În ce an s-a încheiat Al Doilea Război Mondial?",o:["1945", "1939", "1944", "1950"],a:0},
+{d:1,q:"Alege răspunsul corect: În ce an s-a încheiat Al Doilea Război Mondial?",o:["1939", "1944", "1950", "1945"],a:3},
+{d:2,q:"Cine a fost primul împărat roman?",o:["Nero", "Iulius Cezar", "Traian", "Augustus"],a:3},
+{d:2,q:"Alege răspunsul corect: Cine a fost primul împărat roman?",o:["Iulius Cezar", "Traian", "Augustus", "Nero"],a:2},
+{d:3,q:"În ce an a început Revoluția Franceză?",o:["1812", "1848", "1789", "1776"],a:2},
+{d:3,q:"Alege răspunsul corect: În ce an a început Revoluția Franceză?",o:["1848", "1789", "1776", "1812"],a:1},
+{d:1,q:"Cine a fost primul om care a pășit pe Lună?",o:["John Glenn", "Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin"],a:1},
+{d:1,q:"Alege răspunsul corect: Cine a fost primul om care a pășit pe Lună?",o:["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "John Glenn"],a:0},
+{d:2,q:"În ce an a căzut Zidul Berlinului?",o:["1989", "1979", "1991", "1961"],a:0},
+{d:2,q:"Alege răspunsul corect: În ce an a căzut Zidul Berlinului?",o:["1979", "1991", "1961", "1989"],a:3},
+{d:3,q:"Cine a fost liderul mișcării pentru independența Indiei, cunoscut pentru nonviolență?",o:["Jawaharlal Nehru", "Subhas Chandra Bose", "Indira Gandhi", "Mahatma Gandhi"],a:3},
+{d:3,q:"Alege răspunsul corect: Cine a fost liderul mișcării pentru independența Indiei, cunoscut pentru nonviolență?",o:["Subhas Chandra Bose", "Indira Gandhi", "Mahatma Gandhi", "Jawaharlal Nehru"],a:2},
+{d:1,q:"În ce an a fost semnată Declarația de Independență a SUA?",o:["1812", "1865", "1776", "1789"],a:2},
+{d:1,q:"Alege răspunsul corect: În ce an a fost semnată Declarația de Independență a SUA?",o:["1865", "1776", "1789", "1812"],a:1},
+{d:2,q:"Ce civilizație a construit Machu Picchu?",o:["Olmecii", "Incașii", "Mayașii", "Aztecii"],a:1},
+{d:2,q:"Alege răspunsul corect: Ce civilizație a construit Machu Picchu?",o:["Incașii", "Mayașii", "Aztecii", "Olmecii"],a:0},
+{d:3,q:"Cine a fost regina Angliei în timpul înfrângerii Armadei spaniole din 1588?",o:["Elisabeta I", "Victoria", "Maria I", "Ana"],a:0},
+{d:3,q:"Alege răspunsul corect: Cine a fost regina Angliei în timpul înfrângerii Armadei spaniole din 1588?",o:["Victoria", "Maria I", "Ana", "Elisabeta I"],a:3},
+{d:1,q:"În ce an a început Primul Război Mondial?",o:["1918", "1939", "1905", "1914"],a:3},
+{d:1,q:"Alege răspunsul corect: În ce an a început Primul Război Mondial?",o:["1939", "1905", "1914", "1918"],a:2},
+{d:2,q:"Cine a fost cunoscut drept „Regele Soare”?",o:["Carol cel Mare", "Henric al VIII-lea", "Ludovic al XIV-lea", "Napoleon Bonaparte"],a:2},
+{d:2,q:"Alege răspunsul corect: Cine a fost cunoscut drept „Regele Soare”?",o:["Henric al VIII-lea", "Ludovic al XIV-lea", "Napoleon Bonaparte", "Carol cel Mare"],a:1},
+{d:3,q:"Ce oraș a fost capitala Imperiului Bizantin?",o:["Antiohia", "Constantinopol", "Roma", "Alexandria"],a:1},
+{d:3,q:"Alege răspunsul corect: Ce oraș a fost capitala Imperiului Bizantin?",o:["Constantinopol", "Roma", "Alexandria", "Antiohia"],a:0},
+{d:1,q:"În ce an a fost cucerit Constantinopolul de otomani?",o:["1453", "1492", "1389", "1526"],a:0},
+{d:1,q:"Alege răspunsul corect: În ce an a fost cucerit Constantinopolul de otomani?",o:["1492", "1389", "1526", "1453"],a:3},
+{d:2,q:"Cine a fost primul cancelar al Germaniei reunificate în 1990?",o:["Otto von Bismarck", "Willy Brandt", "Gerhard Schröder", "Helmut Kohl"],a:3},
+{d:2,q:"Alege răspunsul corect: Cine a fost primul cancelar al Germaniei reunificate în 1990?",o:["Willy Brandt", "Gerhard Schröder", "Helmut Kohl", "Otto von Bismarck"],a:2},
+{d:3,q:"Ce document a limitat puterea regelui Angliei în 1215?",o:["Domesday Book", "Act of Union", "Magna Carta", "Bill of Rights"],a:2},
+{d:3,q:"Alege răspunsul corect: Ce document a limitat puterea regelui Angliei în 1215?",o:["Act of Union", "Magna Carta", "Bill of Rights", "Domesday Book"],a:1},
+{d:1,q:"Cine a fost conducătorul Macedoniei care a creat un mare imperiu antic?",o:["Leonidas", "Alexandru cel Mare", "Filip al II-lea", "Pericle"],a:1},
+{d:1,q:"Alege răspunsul corect: Cine a fost conducătorul Macedoniei care a creat un mare imperiu antic?",o:["Alexandru cel Mare", "Filip al II-lea", "Pericle", "Leonidas"],a:0},
+{d:2,q:"În ce an a avut loc Marea Unire a României?",o:["1918", "1859", "1877", "1940"],a:0},
+{d:2,q:"Alege răspunsul corect: În ce an a avut loc Marea Unire a României?",o:["1859", "1877", "1940", "1918"],a:3},
+{d:3,q:"Cine a inventat tiparul european cu litere mobile?",o:["Leonardo da Vinci", "Galileo Galilei", "Nicolaus Copernicus", "Johannes Gutenberg"],a:3},
+{d:3,q:"Alege răspunsul corect: Cine a inventat tiparul european cu litere mobile?",o:["Galileo Galilei", "Nicolaus Copernicus", "Johannes Gutenberg", "Leonardo da Vinci"],a:2},
+{d:1,q:"Ce imperiu avea capitala la Tenochtitlan?",o:["Imperiul Roman", "Imperiul Otoman", "Imperiul Aztec", "Imperiul Inca"],a:2},
+{d:1,q:"Alege răspunsul corect: Ce imperiu avea capitala la Tenochtitlan?",o:["Imperiul Otoman", "Imperiul Aztec", "Imperiul Inca", "Imperiul Roman"],a:1},
+{d:2,q:"Cine a fost primul împărat al Chinei unificate?",o:["Han Wudi", "Qin Shi Huang", "Kublai Khan", "Sun Yat-sen"],a:1},
+{d:2,q:"Alege răspunsul corect: Cine a fost primul împărat al Chinei unificate?",o:["Qin Shi Huang", "Kublai Khan", "Sun Yat-sen", "Han Wudi"],a:0},
+{d:3,q:"În ce an a început Revoluția Industrială în Marea Britanie, aproximativ?",o:["În jurul anului 1760", "În jurul anului 1500", "În jurul anului 1850", "În jurul anului 1910"],a:0},
+{d:3,q:"Alege răspunsul corect: În ce an a început Revoluția Industrială în Marea Britanie, aproximativ?",o:["În jurul anului 1500", "În jurul anului 1850", "În jurul anului 1910", "În jurul anului 1760"],a:3},
+{d:1,q:"Cine a fost exploratorul portughez care a ajuns pe mare în India în 1498?",o:["Ferdinand Magellan", "Bartolomeu Dias", "Cristofor Columb", "Vasco da Gama"],a:3},
+{d:1,q:"Alege răspunsul corect: Cine a fost exploratorul portughez care a ajuns pe mare în India în 1498?",o:["Bartolomeu Dias", "Cristofor Columb", "Vasco da Gama", "Ferdinand Magellan"],a:2},
+{d:2,q:"Ce regină egipteană a fost aliată cu Iulius Cezar și Marc Antoniu?",o:["Hatshepsut", "Sobekneferu", "Cleopatra", "Nefertiti"],a:2},
+{d:2,q:"Alege răspunsul corect: Ce regină egipteană a fost aliată cu Iulius Cezar și Marc Antoniu?",o:["Sobekneferu", "Cleopatra", "Nefertiti", "Hatshepsut"],a:1},
+{d:3,q:"În ce an a fost adoptată Declarația Universală a Drepturilor Omului?",o:["1968", "1948", "1918", "1955"],a:1},
+{d:3,q:"Alege răspunsul corect: În ce an a fost adoptată Declarația Universală a Drepturilor Omului?",o:["1948", "1918", "1955", "1968"],a:0},
+{d:1,q:"Cine a fost primul președinte al Statelor Unite?",o:["George Washington", "Abraham Lincoln", "Thomas Jefferson", "John Adams"],a:0},
+{d:1,q:"Alege răspunsul corect: Cine a fost primul președinte al Statelor Unite?",o:["Abraham Lincoln", "Thomas Jefferson", "John Adams", "George Washington"],a:3}
+],
+"Cultură generală":[
+{d:1,q:"Care este simbolul chimic al aurului?",o:["Au", "Ag", "Gd", "Go"],a:0},
+{d:1,q:"Alege răspunsul corect: Care este simbolul chimic al aurului?",o:["Ag", "Gd", "Go", "Au"],a:3},
+{d:2,q:"Câte laturi are un octogon?",o:["6", "7", "9", "8"],a:3},
+{d:2,q:"Alege răspunsul corect: Câte laturi are un octogon?",o:["7", "9", "8", "6"],a:2},
+{d:3,q:"Ce gaz absorb plantele în fotosinteză?",o:["Azot", "Hidrogen", "Dioxid de carbon", "Oxigen"],a:2},
+{d:3,q:"Alege răspunsul corect: Ce gaz absorb plantele în fotosinteză?",o:["Hidrogen", "Dioxid de carbon", "Oxigen", "Azot"],a:1},
+{d:1,q:"Care este cel mai mare organ al corpului uman?",o:["Creierul", "Pielea", "Ficatul", "Plămânul"],a:1},
+{d:1,q:"Alege răspunsul corect: Care este cel mai mare organ al corpului uman?",o:["Pielea", "Ficatul", "Plămânul", "Creierul"],a:0},
+{d:2,q:"Ce planetă este cunoscută drept Planeta Roșie?",o:["Marte", "Venus", "Jupiter", "Mercur"],a:0},
+{d:2,q:"Alege răspunsul corect: Ce planetă este cunoscută drept Planeta Roșie?",o:["Venus", "Jupiter", "Mercur", "Marte"],a:3},
+{d:3,q:"Câte minute are o oră?",o:["50", "90", "100", "60"],a:3},
+{d:3,q:"Alege răspunsul corect: Câte minute are o oră?",o:["90", "100", "60", "50"],a:2},
+{d:1,q:"Care este formula chimică a apei?",o:["O₂", "NaCl", "H₂O", "CO₂"],a:2},
+{d:1,q:"Alege răspunsul corect: Care este formula chimică a apei?",o:["NaCl", "H₂O", "CO₂", "O₂"],a:1},
+{d:2,q:"Ce instrument măsoară temperatura?",o:["Anemometrul", "Termometrul", "Barometrul", "Higrometrul"],a:1},
+{d:2,q:"Alege răspunsul corect: Ce instrument măsoară temperatura?",o:["Termometrul", "Barometrul", "Higrometrul", "Anemometrul"],a:0},
+{d:3,q:"Câte continente sunt considerate în modelul geografic uzual cu șapte continente?",o:["7", "5", "6", "8"],a:0},
+{d:3,q:"Alege răspunsul corect: Câte continente sunt considerate în modelul geografic uzual cu șapte continente?",o:["5", "6", "8", "7"],a:3},
+{d:1,q:"Ce parte a plantei absoarbe de obicei apa din sol?",o:["Floarea", "Frunza", "Fructul", "Rădăcina"],a:3},
+{d:1,q:"Alege răspunsul corect: Ce parte a plantei absoarbe de obicei apa din sol?",o:["Frunza", "Fructul", "Rădăcina", "Floarea"],a:2},
+{d:2,q:"Care este viteza aproximativă a luminii în vid?",o:["3.000 km/s", "3.000.000 km/s", "300.000 km/s", "30.000 km/s"],a:2},
+{d:2,q:"Alege răspunsul corect: Care este viteza aproximativă a luminii în vid?",o:["3.000.000 km/s", "300.000 km/s", "30.000 km/s", "3.000 km/s"],a:1},
+{d:3,q:"Ce vitamină poate fi produsă în piele prin expunerea la lumina soarelui?",o:["Vitamina K", "Vitamina D", "Vitamina C", "Vitamina B12"],a:1},
+{d:3,q:"Alege răspunsul corect: Ce vitamină poate fi produsă în piele prin expunerea la lumina soarelui?",o:["Vitamina D", "Vitamina C", "Vitamina B12", "Vitamina K"],a:0},
+{d:1,q:"Câte zile are un an obișnuit?",o:["365", "364", "366", "360"],a:0},
+{d:1,q:"Alege răspunsul corect: Câte zile are un an obișnuit?",o:["364", "366", "360", "365"],a:3},
+{d:2,q:"Care este cel mai dur material natural de pe scara Mohs?",o:["Cuarțul", "Topazul", "Calcitul", "Diamantul"],a:3},
+{d:2,q:"Alege răspunsul corect: Care este cel mai dur material natural de pe scara Mohs?",o:["Topazul", "Calcitul", "Diamantul", "Cuarțul"],a:2},
+{d:3,q:"Ce organ pompează sângele în corp?",o:["Rinichii", "Stomacul", "Inima", "Ficatul"],a:2},
+{d:3,q:"Alege răspunsul corect: Ce organ pompează sângele în corp?",o:["Stomacul", "Inima", "Ficatul", "Rinichii"],a:1},
+{d:1,q:"Ce limbă are cei mai mulți vorbitori nativi la nivel mondial?",o:["Hindi", "Chineza mandarină", "Engleza", "Spaniola"],a:1},
+{d:1,q:"Alege răspunsul corect: Ce limbă are cei mai mulți vorbitori nativi la nivel mondial?",o:["Chineza mandarină", "Engleza", "Spaniola", "Hindi"],a:0},
+{d:2,q:"Ce metal este lichid la temperatura camerei?",o:["Mercurul", "Fierul", "Cuprul", "Aluminiul"],a:0},
+{d:2,q:"Alege răspunsul corect: Ce metal este lichid la temperatura camerei?",o:["Fierul", "Cuprul", "Aluminiul", "Mercurul"],a:3},
+{d:3,q:"Câte culori are curcubeul în descrierea tradițională?",o:["5", "6", "8", "7"],a:3},
+{d:3,q:"Alege răspunsul corect: Câte culori are curcubeul în descrierea tradițională?",o:["6", "8", "7", "5"],a:2},
+{d:1,q:"Ce mamifer depune ouă?",o:["Liliacul", "Koala", "Ornitorincul", "Delfinul"],a:2},
+{d:1,q:"Alege răspunsul corect: Ce mamifer depune ouă?",o:["Koala", "Ornitorincul", "Delfinul", "Liliacul"],a:1},
+{d:2,q:"Care este unitatea de măsură pentru frecvență?",o:["Pascal", "Hertz", "Watt", "Joule"],a:1},
+{d:2,q:"Alege răspunsul corect: Care este unitatea de măsură pentru frecvență?",o:["Hertz", "Watt", "Joule", "Pascal"],a:0},
+{d:3,q:"Ce gaz este cel mai abundent în atmosfera Pământului?",o:["Azotul", "Oxigenul", "Dioxidul de carbon", "Argonul"],a:0},
+{d:3,q:"Alege răspunsul corect: Ce gaz este cel mai abundent în atmosfera Pământului?",o:["Oxigenul", "Dioxidul de carbon", "Argonul", "Azotul"],a:3},
+{d:1,q:"Ce țesut leagă mușchii de oase?",o:["Ligamentul", "Cartilajul", "Epiderma", "Tendonul"],a:3},
+{d:1,q:"Alege răspunsul corect: Ce țesut leagă mușchii de oase?",o:["Cartilajul", "Epiderma", "Tendonul", "Ligamentul"],a:2},
+{d:2,q:"Care este numărul atomic al carbonului?",o:["8", "12", "6", "4"],a:2},
+{d:2,q:"Alege răspunsul corect: Care este numărul atomic al carbonului?",o:["12", "6", "4", "8"],a:1},
+{d:3,q:"Ce animal este cel mai mare mamifer de pe Pământ?",o:["Rechinul-balenă", "Balena albastră", "Elefantul african", "Girafa"],a:1},
+{d:3,q:"Alege răspunsul corect: Ce animal este cel mai mare mamifer de pe Pământ?",o:["Balena albastră", "Elefantul african", "Girafa", "Rechinul-balenă"],a:0},
+{d:1,q:"Ce instrument este folosit pentru a observa stelele și planetele?",o:["Telescopul", "Microscopul", "Periscopul", "Stetoscopul"],a:0},
+{d:1,q:"Alege răspunsul corect: Ce instrument este folosit pentru a observa stelele și planetele?",o:["Microscopul", "Periscopul", "Stetoscopul", "Telescopul"],a:3}
+],
+"Matematică":[
+{d:1,q:"Cât face 12 × 8?",o:["96", "88", "108", "86"],a:0},
+{d:1,q:"Alege răspunsul corect: Cât face 12 × 8?",o:["88", "108", "86", "96"],a:3},
+{d:2,q:"Cât este rădăcina pătrată a lui 81?",o:["8", "7", "6", "9"],a:3},
+{d:2,q:"Alege răspunsul corect: Cât este rădăcina pătrată a lui 81?",o:["7", "6", "9", "8"],a:2},
+{d:3,q:"Cât este suma unghiurilor interioare ale unui hexagon?",o:["600°", "900°", "720°", "540°"],a:2},
+{d:3,q:"Alege răspunsul corect: Cât este suma unghiurilor interioare ale unui hexagon?",o:["900°", "720°", "540°", "600°"],a:1},
+{d:1,q:"Cât face 15% din 200?",o:["35", "30", "20", "25"],a:1},
+{d:1,q:"Alege răspunsul corect: Cât face 15% din 200?",o:["30", "20", "25", "35"],a:0},
+{d:2,q:"Care este rezultatul lui 7²?",o:["49", "14", "42", "56"],a:0},
+{d:2,q:"Alege răspunsul corect: Care este rezultatul lui 7²?",o:["14", "42", "56", "49"],a:3},
+{d:3,q:"Cât face 144 ÷ 12?",o:["10", "14", "16", "12"],a:3},
+{d:3,q:"Alege răspunsul corect: Cât face 144 ÷ 12?",o:["14", "16", "12", "10"],a:2},
+{d:1,q:"Care este perimetrul unui pătrat cu latura de 6 cm?",o:["18 cm", "36 cm", "24 cm", "12 cm"],a:2},
+{d:1,q:"Alege răspunsul corect: Care este perimetrul unui pătrat cu latura de 6 cm?",o:["36 cm", "24 cm", "12 cm", "18 cm"],a:1},
+{d:2,q:"Cât face 3/4 din 20?",o:["18", "15", "10", "12"],a:1},
+{d:2,q:"Alege răspunsul corect: Cât face 3/4 din 20?",o:["15", "10", "12", "18"],a:0},
+{d:3,q:"Care este valoarea lui π rotunjită la două zecimale?",o:["3,14", "3,41", "3,12", "3,16"],a:0},
+{d:3,q:"Alege răspunsul corect: Care este valoarea lui π rotunjită la două zecimale?",o:["3,41", "3,12", "3,16", "3,14"],a:3},
+{d:1,q:"Cât face 25 × 4?",o:["90", "110", "125", "100"],a:3},
+{d:1,q:"Alege răspunsul corect: Cât face 25 × 4?",o:["110", "125", "100", "90"],a:2},
+{d:2,q:"Care este aria unui dreptunghi de 8 cm pe 5 cm?",o:["13 cm²", "80 cm²", "40 cm²", "26 cm²"],a:2},
+{d:2,q:"Alege răspunsul corect: Care este aria unui dreptunghi de 8 cm pe 5 cm?",o:["80 cm²", "40 cm²", "26 cm²", "13 cm²"],a:1},
+{d:3,q:"Cât face 2³?",o:["12", "8", "6", "9"],a:1},
+{d:3,q:"Alege răspunsul corect: Cât face 2³?",o:["8", "6", "9", "12"],a:0},
+{d:1,q:"Care este media numerelor 4, 8 și 12?",o:["8", "6", "10", "12"],a:0},
+{d:1,q:"Alege răspunsul corect: Care este media numerelor 4, 8 și 12?",o:["6", "10", "12", "8"],a:3},
+{d:2,q:"Cât face 1,5 + 2,75?",o:["3,25", "4,5", "5,25", "4,25"],a:3},
+{d:2,q:"Alege răspunsul corect: Cât face 1,5 + 2,75?",o:["4,5", "5,25", "4,25", "3,25"],a:2},
+{d:3,q:"Cât este 9 × 9?",o:["90", "99", "81", "72"],a:2},
+{d:3,q:"Alege răspunsul corect: Cât este 9 × 9?",o:["99", "81", "72", "90"],a:1},
+{d:1,q:"Câte grade are un unghi drept?",o:["360°", "90°", "45°", "180°"],a:1},
+{d:1,q:"Alege răspunsul corect: Câte grade are un unghi drept?",o:["90°", "45°", "180°", "360°"],a:0},
+{d:2,q:"Cât face 250 − 87?",o:["163", "153", "173", "167"],a:0},
+{d:2,q:"Alege răspunsul corect: Cât face 250 − 87?",o:["153", "173", "167", "163"],a:3},
+{d:3,q:"Care este cel mai mic număr prim?",o:["1", "3", "0", "2"],a:3},
+{d:3,q:"Alege răspunsul corect: Care este cel mai mic număr prim?",o:["3", "0", "2", "1"],a:2},
+{d:1,q:"Cât face 6 × 7?",o:["48", "40", "42", "36"],a:2},
+{d:1,q:"Alege răspunsul corect: Cât face 6 × 7?",o:["40", "42", "36", "48"],a:1},
+{d:2,q:"Dacă x + 7 = 19, cât este x?",o:["13", "12", "10", "11"],a:1},
+{d:2,q:"Alege răspunsul corect: Dacă x + 7 = 19, cât este x?",o:["12", "10", "11", "13"],a:0},
+{d:3,q:"Cât este 5! (cinci factorial)?",o:["120", "60", "25", "720"],a:0},
+{d:3,q:"Alege răspunsul corect: Cât este 5! (cinci factorial)?",o:["60", "25", "720", "120"],a:3},
+{d:1,q:"Care este aria unui triunghi cu baza 10 cm și înălțimea 6 cm?",o:["60 cm²", "16 cm²", "36 cm²", "30 cm²"],a:3},
+{d:1,q:"Alege răspunsul corect: Care este aria unui triunghi cu baza 10 cm și înălțimea 6 cm?",o:["16 cm²", "36 cm²", "30 cm²", "60 cm²"],a:2},
+{d:2,q:"Cât face 0,2 × 0,5?",o:["0,01", "0,7", "0,1", "1"],a:2},
+{d:2,q:"Alege răspunsul corect: Cât face 0,2 × 0,5?",o:["0,7", "0,1", "1", "0,01"],a:1},
+{d:3,q:"Cât face 1000 ÷ 10?",o:["1000", "100", "10", "1"],a:1},
+{d:3,q:"Alege răspunsul corect: Cât face 1000 ÷ 10?",o:["100", "10", "1", "1000"],a:0},
+{d:1,q:"Care este suma numerelor întregi de la 1 la 10?",o:["55", "45", "50", "60"],a:0},
+{d:1,q:"Alege răspunsul corect: Care este suma numerelor întregi de la 1 la 10?",o:["45", "50", "60", "55"],a:3}
+]
+},
+en:{
+"Geography":[
+{d:1,q:"What is the capital of Portugal?",o:["Lisbon", "Porto", "Madrid", "Rome"],a:0},
+{d:1,q:"Choose the correct answer: What is the capital of Portugal?",o:["Porto", "Madrid", "Rome", "Lisbon"],a:3},
+{d:2,q:"Which river flows through Budapest?",o:["Rhine", "Seine", "Thames", "Danube"],a:3},
+{d:2,q:"Choose the correct answer: Which river flows through Budapest?",o:["Seine", "Thames", "Danube", "Rhine"],a:2},
+{d:3,q:"Which is the largest ocean?",o:["Indian Ocean", "Arctic Ocean", "Pacific Ocean", "Atlantic Ocean"],a:2},
+{d:3,q:"Choose the correct answer: Which is the largest ocean?",o:["Arctic Ocean", "Pacific Ocean", "Atlantic Ocean", "Indian Ocean"],a:1},
+{d:1,q:"In which country is Machu Picchu?",o:["Bolivia", "Peru", "Chile", "Mexico"],a:1},
+{d:1,q:"Choose the correct answer: In which country is Machu Picchu?",o:["Peru", "Chile", "Mexico", "Bolivia"],a:0},
+{d:2,q:"What is the capital of Japan?",o:["Tokyo", "Kyoto", "Osaka", "Seoul"],a:0},
+{d:2,q:"Choose the correct answer: What is the capital of Japan?",o:["Kyoto", "Osaka", "Seoul", "Tokyo"],a:3},
+{d:3,q:"Which mountain range largely separates France and Spain?",o:["Alps", "Carpathians", "Apennines", "Pyrenees"],a:3},
+{d:3,q:"Choose the correct answer: Which mountain range largely separates France and Spain?",o:["Carpathians", "Apennines", "Pyrenees", "Alps"],a:2},
+{d:1,q:"What is the longest river in Europe?",o:["Rhine", "Seine", "Volga", "Danube"],a:2},
+{d:1,q:"Choose the correct answer: What is the longest river in Europe?",o:["Seine", "Volga", "Danube", "Rhine"],a:1},
+{d:2,q:"In which country is Marrakech?",o:["Algeria", "Morocco", "Egypt", "Tunisia"],a:1},
+{d:2,q:"Choose the correct answer: In which country is Marrakech?",o:["Morocco", "Egypt", "Tunisia", "Algeria"],a:0},
+{d:3,q:"What is the capital of Canada?",o:["Ottawa", "Toronto", "Vancouver", "Montreal"],a:0},
+{d:3,q:"Choose the correct answer: What is the capital of Canada?",o:["Toronto", "Vancouver", "Montreal", "Ottawa"],a:3},
+{d:1,q:"Which desert stretches across North Africa?",o:["Gobi", "Atacama", "Kalahari", "Sahara"],a:3},
+{d:1,q:"Choose the correct answer: Which desert stretches across North Africa?",o:["Atacama", "Kalahari", "Sahara", "Gobi"],a:2},
+{d:2,q:"Which continent is Kenya in?",o:["South America", "Europe", "Africa", "Asia"],a:2},
+{d:2,q:"Choose the correct answer: Which continent is Kenya in?",o:["Europe", "Africa", "Asia", "South America"],a:1},
+{d:3,q:"What is the capital of Australia?",o:["Perth", "Canberra", "Sydney", "Melbourne"],a:1},
+{d:3,q:"Choose the correct answer: What is the capital of Australia?",o:["Canberra", "Sydney", "Melbourne", "Perth"],a:0},
+{d:1,q:"Which sea lies between Europe and Africa?",o:["Mediterranean Sea", "Baltic Sea", "North Sea", "Black Sea"],a:0},
+{d:1,q:"Choose the correct answer: Which sea lies between Europe and Africa?",o:["Baltic Sea", "North Sea", "Black Sea", "Mediterranean Sea"],a:3},
+{d:2,q:"In which country is the Taj Mahal?",o:["Pakistan", "Nepal", "Bangladesh", "India"],a:3},
+{d:2,q:"Choose the correct answer: In which country is the Taj Mahal?",o:["Nepal", "Bangladesh", "India", "Pakistan"],a:2},
+{d:3,q:"What is the world's highest mountain?",o:["Kilimanjaro", "Mont Blanc", "Everest", "K2"],a:2},
+{d:3,q:"Choose the correct answer: What is the world's highest mountain?",o:["Mont Blanc", "Everest", "K2", "Kilimanjaro"],a:1},
+{d:1,q:"Which country is shaped like a boot?",o:["Portugal", "Italy", "Greece", "Croatia"],a:1},
+{d:1,q:"Choose the correct answer: Which country is shaped like a boot?",o:["Italy", "Greece", "Croatia", "Portugal"],a:0},
+{d:2,q:"What is the capital of Egypt?",o:["Cairo", "Alexandria", "Giza", "Luxor"],a:0},
+{d:2,q:"Choose the correct answer: What is the capital of Egypt?",o:["Alexandria", "Giza", "Luxor", "Cairo"],a:3},
+{d:3,q:"Which strait connects the Black Sea to the Sea of Marmara?",o:["Gibraltar", "Bering", "Dover", "Bosphorus"],a:3},
+{d:3,q:"Choose the correct answer: Which strait connects the Black Sea to the Sea of Marmara?",o:["Bering", "Dover", "Bosphorus", "Gibraltar"],a:2},
+{d:1,q:"In which country are the Geiranger fjords?",o:["Iceland", "Finland", "Norway", "Sweden"],a:2},
+{d:1,q:"Choose the correct answer: In which country are the Geiranger fjords?",o:["Finland", "Norway", "Sweden", "Iceland"],a:1},
+{d:2,q:"What is the capital of Brazil?",o:["Salvador", "Brasília", "Rio de Janeiro", "São Paulo"],a:1},
+{d:2,q:"Choose the correct answer: What is the capital of Brazil?",o:["Brasília", "Rio de Janeiro", "São Paulo", "Salvador"],a:0},
+{d:3,q:"Which is the world's deepest lake?",o:["Baikal", "Victoria", "Superior", "Titicaca"],a:0},
+{d:3,q:"Choose the correct answer: Which is the world's deepest lake?",o:["Victoria", "Superior", "Titicaca", "Baikal"],a:3},
+{d:1,q:"In which country is Dubrovnik?",o:["Serbia", "Slovenia", "Albania", "Croatia"],a:3},
+{d:1,q:"Choose the correct answer: In which country is Dubrovnik?",o:["Slovenia", "Albania", "Croatia", "Serbia"],a:2},
+{d:2,q:"What is the capital of Iceland?",o:["Helsinki", "Copenhagen", "Reykjavík", "Oslo"],a:2},
+{d:2,q:"Choose the correct answer: What is the capital of Iceland?",o:["Copenhagen", "Reykjavík", "Oslo", "Helsinki"],a:1},
+{d:3,q:"Which ocean lies east of Africa?",o:["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],a:1},
+{d:3,q:"Choose the correct answer: Which ocean lies east of Africa?",o:["Indian Ocean", "Pacific Ocean", "Arctic Ocean", "Atlantic Ocean"],a:0},
+{d:1,q:"In which country is Transylvania?",o:["Romania", "Hungary", "Bulgaria", "Serbia"],a:0},
+{d:1,q:"Choose the correct answer: In which country is Transylvania?",o:["Hungary", "Bulgaria", "Serbia", "Romania"],a:3}
+],
+"Movies & series":[
+{d:1,q:"Who directed the 1997 film Titanic?",o:["James Cameron", "Steven Spielberg", "Christopher Nolan", "Ridley Scott"],a:0},
+{d:1,q:"Choose the correct answer: Who directed the 1997 film Titanic?",o:["Steven Spielberg", "Christopher Nolan", "Ridley Scott", "James Cameron"],a:3},
+{d:2,q:"What is the wizarding school in Harry Potter called?",o:["Nevermore", "Narnia", "Camelot", "Hogwarts"],a:3},
+{d:2,q:"Choose the correct answer: What is the wizarding school in Harry Potter called?",o:["Narnia", "Camelot", "Hogwarts", "Nevermore"],a:2},
+{d:3,q:"Which series features the town of Hawkins?",o:["Dark", "The Crown", "Stranger Things", "Wednesday"],a:2},
+{d:3,q:"Choose the correct answer: Which series features the town of Hawkins?",o:["The Crown", "Stranger Things", "Wednesday", "Dark"],a:1},
+{d:1,q:"Who plays Iron Man in the Marvel Cinematic Universe?",o:["Mark Ruffalo", "Robert Downey Jr.", "Chris Evans", "Chris Hemsworth"],a:1},
+{d:1,q:"Choose the correct answer: Who plays Iron Man in the Marvel Cinematic Universe?",o:["Robert Downey Jr.", "Chris Evans", "Chris Hemsworth", "Mark Ruffalo"],a:0},
+{d:2,q:"What is the lion in The Lion King called?",o:["Simba", "Mufasa", "Scar", "Timon"],a:0},
+{d:2,q:"Choose the correct answer: What is the lion in The Lion King called?",o:["Mufasa", "Scar", "Timon", "Simba"],a:3},
+{d:3,q:"Which family is at the center of The Crown?",o:["The Stark family", "The Shelby family", "The Bridgerton family", "The British royal family"],a:3},
+{d:3,q:"Choose the correct answer: Which family is at the center of The Crown?",o:["The Shelby family", "The Bridgerton family", "The British royal family", "The Stark family"],a:2},
+{d:1,q:"Who created the animated series The Simpsons?",o:["Trey Parker", "Mike Judge", "Matt Groening", "Seth MacFarlane"],a:2},
+{d:1,q:"Choose the correct answer: Who created the animated series The Simpsons?",o:["Mike Judge", "Matt Groening", "Seth MacFarlane", "Trey Parker"],a:1},
+{d:2,q:"Which film series features Jack Sparrow?",o:["National Treasure", "Pirates of the Caribbean", "Indiana Jones", "The Mummy"],a:1},
+{d:2,q:"Choose the correct answer: Which film series features Jack Sparrow?",o:["Pirates of the Caribbean", "Indiana Jones", "The Mummy", "National Treasure"],a:0},
+{d:3,q:"What is Superman's home planet called?",o:["Krypton", "Tatooine", "Vulcan", "Pandora"],a:0},
+{d:3,q:"Choose the correct answer: What is Superman's home planet called?",o:["Tatooine", "Vulcan", "Pandora", "Krypton"],a:3},
+{d:1,q:"Who directed Pulp Fiction?",o:["Martin Scorsese", "David Fincher", "Francis Ford Coppola", "Quentin Tarantino"],a:3},
+{d:1,q:"Choose the correct answer: Who directed Pulp Fiction?",o:["David Fincher", "Francis Ford Coppola", "Quentin Tarantino", "Martin Scorsese"],a:2},
+{d:2,q:"Which character says “I am Groot”?",o:["Drax", "Star-Lord", "Groot", "Rocket"],a:2},
+{d:2,q:"Choose the correct answer: Which character says “I am Groot”?",o:["Star-Lord", "Groot", "Rocket", "Drax"],a:1},
+{d:3,q:"Which city is the main setting of Friends?",o:["Boston", "New York", "Los Angeles", "Chicago"],a:1},
+{d:3,q:"Choose the correct answer: Which city is the main setting of Friends?",o:["New York", "Los Angeles", "Chicago", "Boston"],a:0},
+{d:1,q:"What is the school in Wednesday called?",o:["Nevermore Academy", "Hogwarts", "Rydell High", "Sunnydale High"],a:0},
+{d:1,q:"Choose the correct answer: What is the school in Wednesday called?",o:["Hogwarts", "Rydell High", "Sunnydale High", "Nevermore Academy"],a:3},
+{d:2,q:"Who played Hermione Granger in the Harry Potter films?",o:["Emma Stone", "Keira Knightley", "Natalie Portman", "Emma Watson"],a:3},
+{d:2,q:"Choose the correct answer: Who played Hermione Granger in the Harry Potter films?",o:["Keira Knightley", "Natalie Portman", "Emma Watson", "Emma Stone"],a:2},
+{d:3,q:"Which toy is the leader in Toy Story?",o:["Rex", "Slinky", "Woody", "Buzz Lightyear"],a:2},
+{d:3,q:"Choose the correct answer: Which toy is the leader in Toy Story?",o:["Slinky", "Woody", "Buzz Lightyear", "Rex"],a:1},
+{d:1,q:"Which series features Hawkins Laboratory?",o:["Lost", "Stranger Things", "Breaking Bad", "Sherlock"],a:1},
+{d:1,q:"Choose the correct answer: Which series features Hawkins Laboratory?",o:["Stranger Things", "Breaking Bad", "Sherlock", "Lost"],a:0},
+{d:2,q:"Who directed the 1993 film Jurassic Park?",o:["Steven Spielberg", "James Cameron", "Tim Burton", "Peter Jackson"],a:0},
+{d:2,q:"Choose the correct answer: Who directed the 1993 film Jurassic Park?",o:["James Cameron", "Tim Burton", "Peter Jackson", "Steven Spielberg"],a:3},
+{d:3,q:"What kind of animal is Po in Kung Fu Panda?",o:["Tiger", "Brown bear", "Monkey", "Panda"],a:3},
+{d:3,q:"Choose the correct answer: What kind of animal is Po in Kung Fu Panda?",o:["Brown bear", "Monkey", "Panda", "Tiger"],a:2},
+{d:1,q:"What is Elsa's kingdom in Frozen called?",o:["Agrabah", "Atlantica", "Arendelle", "Corona"],a:2},
+{d:1,q:"Choose the correct answer: What is Elsa's kingdom in Frozen called?",o:["Atlantica", "Arendelle", "Corona", "Agrabah"],a:1},
+{d:2,q:"Who is the main detective in the series Sherlock?",o:["Sam Spade", "Sherlock Holmes", "Hercule Poirot", "Philip Marlowe"],a:1},
+{d:2,q:"Choose the correct answer: Who is the main detective in the series Sherlock?",o:["Sherlock Holmes", "Hercule Poirot", "Philip Marlowe", "Sam Spade"],a:0},
+{d:3,q:"Which film features Gotham City?",o:["Batman", "Avatar", "Gladiator", "Coco"],a:0},
+{d:3,q:"Choose the correct answer: Which film features Gotham City?",o:["Avatar", "Gladiator", "Coco", "Batman"],a:3},
+{d:1,q:"What is Hiccup's dragon in How to Train Your Dragon called?",o:["Smaug", "Falkor", "Elliot", "Toothless"],a:3},
+{d:1,q:"Choose the correct answer: What is Hiccup's dragon in How to Train Your Dragon called?",o:["Falkor", "Elliot", "Toothless", "Smaug"],a:2},
+{d:2,q:"Who starred in the title role in Forrest Gump?",o:["Matt Damon", "Leonardo DiCaprio", "Tom Hanks", "Brad Pitt"],a:2},
+{d:2,q:"Choose the correct answer: Who starred in the title role in Forrest Gump?",o:["Leonardo DiCaprio", "Tom Hanks", "Brad Pitt", "Matt Damon"],a:1},
+{d:3,q:"Which series features the character Eleven?",o:["The Umbrella Academy", "Stranger Things", "The Witcher", "The Mandalorian"],a:1},
+{d:3,q:"Choose the correct answer: Which series features the character Eleven?",o:["Stranger Things", "The Witcher", "The Mandalorian", "The Umbrella Academy"],a:0},
+{d:1,q:"Which studio produced Spirited Away?",o:["Studio Ghibli", "Pixar", "DreamWorks", "Illumination"],a:0},
+{d:1,q:"Choose the correct answer: Which studio produced Spirited Away?",o:["Pixar", "DreamWorks", "Illumination", "Studio Ghibli"],a:3}
+],
+"Literature":[
+{d:1,q:"Who wrote Memories of My Boyhood?",o:["Ion Creangă", "Mihai Eminescu", "Ioan Slavici", "Liviu Rebreanu"],a:0},
+{d:1,q:"Choose the correct answer: Who wrote Memories of My Boyhood?",o:["Mihai Eminescu", "Ioan Slavici", "Liviu Rebreanu", "Ion Creangă"],a:3},
+{d:2,q:"Who created the character Sherlock Holmes?",o:["Agatha Christie", "Jules Verne", "Charles Dickens", "Arthur Conan Doyle"],a:3},
+{d:2,q:"Choose the correct answer: Who created the character Sherlock Holmes?",o:["Jules Verne", "Charles Dickens", "Arthur Conan Doyle", "Agatha Christie"],a:2},
+{d:3,q:"Who wrote the novel The Trial?",o:["Hermann Hesse", "Albert Camus", "Franz Kafka", "Thomas Mann"],a:2},
+{d:3,q:"Choose the correct answer: Who wrote the novel The Trial?",o:["Albert Camus", "Franz Kafka", "Thomas Mann", "Hermann Hesse"],a:1},
+{d:1,q:"Who wrote the novel Pride and Prejudice?",o:["Mary Shelley", "Jane Austen", "Charlotte Brontë", "Emily Brontë"],a:1},
+{d:1,q:"Choose the correct answer: Who wrote the novel Pride and Prejudice?",o:["Jane Austen", "Charlotte Brontë", "Emily Brontë", "Mary Shelley"],a:0},
+{d:2,q:"Who wrote The Little Prince?",o:["Antoine de Saint-Exupéry", "Jules Verne", "Victor Hugo", "Albert Camus"],a:0},
+{d:2,q:"Choose the correct answer: Who wrote The Little Prince?",o:["Jules Verne", "Victor Hugo", "Albert Camus", "Antoine de Saint-Exupéry"],a:3},
+{d:3,q:"Who wrote Moromeții?",o:["Liviu Rebreanu", "Camil Petrescu", "Mihail Sadoveanu", "Marin Preda"],a:3},
+{d:3,q:"Choose the correct answer: Who wrote Moromeții?",o:["Camil Petrescu", "Mihail Sadoveanu", "Marin Preda", "Liviu Rebreanu"],a:2},
+{d:1,q:"Who created the character Hercule Poirot?",o:["Georges Simenon", "Raymond Chandler", "Agatha Christie", "Arthur Conan Doyle"],a:2},
+{d:1,q:"Choose the correct answer: Who created the character Hercule Poirot?",o:["Raymond Chandler", "Agatha Christie", "Arthur Conan Doyle", "Georges Simenon"],a:1},
+{d:2,q:"Who wrote Don Quixote?",o:["Pablo Neruda", "Miguel de Cervantes", "Lope de Vega", "Federico García Lorca"],a:1},
+{d:2,q:"Choose the correct answer: Who wrote Don Quixote?",o:["Miguel de Cervantes", "Lope de Vega", "Federico García Lorca", "Pablo Neruda"],a:0},
+{d:3,q:"Who wrote the poem The Evening Star?",o:["Mihai Eminescu", "George Coșbuc", "Tudor Arghezi", "Lucian Blaga"],a:0},
+{d:3,q:"Choose the correct answer: Who wrote the poem The Evening Star?",o:["George Coșbuc", "Tudor Arghezi", "Lucian Blaga", "Mihai Eminescu"],a:3},
+{d:1,q:"Who wrote 1984?",o:["Aldous Huxley", "Ray Bradbury", "H. G. Wells", "George Orwell"],a:3},
+{d:1,q:"Choose the correct answer: Who wrote 1984?",o:["Ray Bradbury", "H. G. Wells", "George Orwell", "Aldous Huxley"],a:2},
+{d:2,q:"Who wrote Romeo and Juliet?",o:["Charles Dickens", "John Milton", "William Shakespeare", "Christopher Marlowe"],a:2},
+{d:2,q:"Choose the correct answer: Who wrote Romeo and Juliet?",o:["John Milton", "William Shakespeare", "Christopher Marlowe", "Charles Dickens"],a:1},
+{d:3,q:"Who wrote the novel Enigma Otiliei?",o:["Hortensia Papadat-Bengescu", "George Călinescu", "Mihail Sadoveanu", "Liviu Rebreanu"],a:1},
+{d:3,q:"Choose the correct answer: Who wrote the novel Enigma Otiliei?",o:["George Călinescu", "Mihail Sadoveanu", "Liviu Rebreanu", "Hortensia Papadat-Bengescu"],a:0},
+{d:1,q:"Who wrote The Three Musketeers?",o:["Alexandre Dumas", "Victor Hugo", "Émile Zola", "Honoré de Balzac"],a:0},
+{d:1,q:"Choose the correct answer: Who wrote The Three Musketeers?",o:["Victor Hugo", "Émile Zola", "Honoré de Balzac", "Alexandre Dumas"],a:3},
+{d:2,q:"Who wrote Frankenstein?",o:["Bram Stoker", "Edgar Allan Poe", "H. P. Lovecraft", "Mary Shelley"],a:3},
+{d:2,q:"Choose the correct answer: Who wrote Frankenstein?",o:["Edgar Allan Poe", "H. P. Lovecraft", "Mary Shelley", "Bram Stoker"],a:2},
+{d:3,q:"Who wrote Baltagul?",o:["Liviu Rebreanu", "Marin Preda", "Mihail Sadoveanu", "Ion Creangă"],a:2},
+{d:3,q:"Choose the correct answer: Who wrote Baltagul?",o:["Marin Preda", "Mihail Sadoveanu", "Ion Creangă", "Liviu Rebreanu"],a:1},
+{d:1,q:"Who wrote The Great Gatsby?",o:["William Faulkner", "F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck"],a:1},
+{d:1,q:"Choose the correct answer: Who wrote The Great Gatsby?",o:["F. Scott Fitzgerald", "Ernest Hemingway", "John Steinbeck", "William Faulkner"],a:0},
+{d:2,q:"Who is the author of the Odyssey?",o:["Homer", "Virgil", "Sophocles", "Euripides"],a:0},
+{d:2,q:"Choose the correct answer: Who is the author of the Odyssey?",o:["Virgil", "Sophocles", "Euripides", "Homer"],a:3},
+{d:3,q:"Who wrote Ion?",o:["Marin Preda", "Camil Petrescu", "George Călinescu", "Liviu Rebreanu"],a:3},
+{d:3,q:"Choose the correct answer: Who wrote Ion?",o:["Camil Petrescu", "George Călinescu", "Liviu Rebreanu", "Marin Preda"],a:2},
+{d:1,q:"Who wrote Alice's Adventures in Wonderland?",o:["Roald Dahl", "Kenneth Grahame", "Lewis Carroll", "J. M. Barrie"],a:2},
+{d:1,q:"Choose the correct answer: Who wrote Alice's Adventures in Wonderland?",o:["Kenneth Grahame", "Lewis Carroll", "J. M. Barrie", "Roald Dahl"],a:1},
+{d:2,q:"Who wrote Crime and Punishment?",o:["Ivan Turgenev", "Fyodor Dostoevsky", "Leo Tolstoy", "Anton Chekhov"],a:1},
+{d:2,q:"Choose the correct answer: Who wrote Crime and Punishment?",o:["Fyodor Dostoevsky", "Leo Tolstoy", "Anton Chekhov", "Ivan Turgenev"],a:0},
+{d:3,q:"Who wrote The Forest of the Hanged?",o:["Liviu Rebreanu", "Mihail Sadoveanu", "Camil Petrescu", "Ioan Slavici"],a:0},
+{d:3,q:"Choose the correct answer: Who wrote The Forest of the Hanged?",o:["Mihail Sadoveanu", "Camil Petrescu", "Ioan Slavici", "Liviu Rebreanu"],a:3},
+{d:1,q:"Who wrote The Chronicles of Narnia?",o:["J. R. R. Tolkien", "Philip Pullman", "J. K. Rowling", "C. S. Lewis"],a:3},
+{d:1,q:"Choose the correct answer: Who wrote The Chronicles of Narnia?",o:["Philip Pullman", "J. K. Rowling", "C. S. Lewis", "J. R. R. Tolkien"],a:2},
+{d:2,q:"Who wrote Wuthering Heights?",o:["Jane Austen", "George Eliot", "Emily Brontë", "Charlotte Brontë"],a:2},
+{d:2,q:"Choose the correct answer: Who wrote Wuthering Heights?",o:["George Eliot", "Emily Brontë", "Charlotte Brontë", "Jane Austen"],a:1},
+{d:3,q:"Who wrote Maitreyi?",o:["Liviu Rebreanu", "Mircea Eliade", "Eugène Ionesco", "Emil Cioran"],a:1},
+{d:3,q:"Choose the correct answer: Who wrote Maitreyi?",o:["Mircea Eliade", "Eugène Ionesco", "Emil Cioran", "Liviu Rebreanu"],a:0},
+{d:1,q:"Who wrote The Old Man and the Sea?",o:["Ernest Hemingway", "John Steinbeck", "Herman Melville", "Jack London"],a:0},
+{d:1,q:"Choose the correct answer: Who wrote The Old Man and the Sea?",o:["John Steinbeck", "Herman Melville", "Jack London", "Ernest Hemingway"],a:3}
+],
+"History":[
+{d:1,q:"In which year did World War II end?",o:["1945", "1939", "1944", "1950"],a:0},
+{d:1,q:"Choose the correct answer: In which year did World War II end?",o:["1939", "1944", "1950", "1945"],a:3},
+{d:2,q:"Who was the first Roman emperor?",o:["Nero", "Julius Caesar", "Trajan", "Augustus"],a:3},
+{d:2,q:"Choose the correct answer: Who was the first Roman emperor?",o:["Julius Caesar", "Trajan", "Augustus", "Nero"],a:2},
+{d:3,q:"In which year did the French Revolution begin?",o:["1812", "1848", "1789", "1776"],a:2},
+{d:3,q:"Choose the correct answer: In which year did the French Revolution begin?",o:["1848", "1789", "1776", "1812"],a:1},
+{d:1,q:"Who was the first person to walk on the Moon?",o:["John Glenn", "Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin"],a:1},
+{d:1,q:"Choose the correct answer: Who was the first person to walk on the Moon?",o:["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "John Glenn"],a:0},
+{d:2,q:"In which year did the Berlin Wall fall?",o:["1989", "1979", "1991", "1961"],a:0},
+{d:2,q:"Choose the correct answer: In which year did the Berlin Wall fall?",o:["1979", "1991", "1961", "1989"],a:3},
+{d:3,q:"Who led India's independence movement through nonviolent resistance?",o:["Jawaharlal Nehru", "Subhas Chandra Bose", "Indira Gandhi", "Mahatma Gandhi"],a:3},
+{d:3,q:"Choose the correct answer: Who led India's independence movement through nonviolent resistance?",o:["Subhas Chandra Bose", "Indira Gandhi", "Mahatma Gandhi", "Jawaharlal Nehru"],a:2},
+{d:1,q:"In which year was the US Declaration of Independence signed?",o:["1812", "1865", "1776", "1789"],a:2},
+{d:1,q:"Choose the correct answer: In which year was the US Declaration of Independence signed?",o:["1865", "1776", "1789", "1812"],a:1},
+{d:2,q:"Which civilization built Machu Picchu?",o:["The Olmecs", "The Inca", "The Maya", "The Aztecs"],a:1},
+{d:2,q:"Choose the correct answer: Which civilization built Machu Picchu?",o:["The Inca", "The Maya", "The Aztecs", "The Olmecs"],a:0},
+{d:3,q:"Who was queen of England when the Spanish Armada was defeated in 1588?",o:["Elizabeth I", "Victoria", "Mary I", "Anne"],a:0},
+{d:3,q:"Choose the correct answer: Who was queen of England when the Spanish Armada was defeated in 1588?",o:["Victoria", "Mary I", "Anne", "Elizabeth I"],a:3},
+{d:1,q:"In which year did World War I begin?",o:["1918", "1939", "1905", "1914"],a:3},
+{d:1,q:"Choose the correct answer: In which year did World War I begin?",o:["1939", "1905", "1914", "1918"],a:2},
+{d:2,q:"Who was known as the Sun King?",o:["Charlemagne", "Henry VIII", "Louis XIV", "Napoleon Bonaparte"],a:2},
+{d:2,q:"Choose the correct answer: Who was known as the Sun King?",o:["Henry VIII", "Louis XIV", "Napoleon Bonaparte", "Charlemagne"],a:1},
+{d:3,q:"Which city was the capital of the Byzantine Empire?",o:["Antioch", "Constantinople", "Rome", "Alexandria"],a:1},
+{d:3,q:"Choose the correct answer: Which city was the capital of the Byzantine Empire?",o:["Constantinople", "Rome", "Alexandria", "Antioch"],a:0},
+{d:1,q:"In which year was Constantinople conquered by the Ottomans?",o:["1453", "1492", "1389", "1526"],a:0},
+{d:1,q:"Choose the correct answer: In which year was Constantinople conquered by the Ottomans?",o:["1492", "1389", "1526", "1453"],a:3},
+{d:2,q:"Who was the first chancellor of reunified Germany in 1990?",o:["Otto von Bismarck", "Willy Brandt", "Gerhard Schröder", "Helmut Kohl"],a:3},
+{d:2,q:"Choose the correct answer: Who was the first chancellor of reunified Germany in 1990?",o:["Willy Brandt", "Gerhard Schröder", "Helmut Kohl", "Otto von Bismarck"],a:2},
+{d:3,q:"Which document limited the English king's power in 1215?",o:["Domesday Book", "Act of Union", "Magna Carta", "Bill of Rights"],a:2},
+{d:3,q:"Choose the correct answer: Which document limited the English king's power in 1215?",o:["Act of Union", "Magna Carta", "Bill of Rights", "Domesday Book"],a:1},
+{d:1,q:"Which Macedonian ruler created a vast ancient empire?",o:["Leonidas", "Alexander the Great", "Philip II", "Pericles"],a:1},
+{d:1,q:"Choose the correct answer: Which Macedonian ruler created a vast ancient empire?",o:["Alexander the Great", "Philip II", "Pericles", "Leonidas"],a:0},
+{d:2,q:"In which year did the Great Union of Romania take place?",o:["1918", "1859", "1877", "1940"],a:0},
+{d:2,q:"Choose the correct answer: In which year did the Great Union of Romania take place?",o:["1859", "1877", "1940", "1918"],a:3},
+{d:3,q:"Who developed the European movable-type printing press?",o:["Leonardo da Vinci", "Galileo Galilei", "Nicolaus Copernicus", "Johannes Gutenberg"],a:3},
+{d:3,q:"Choose the correct answer: Who developed the European movable-type printing press?",o:["Galileo Galilei", "Nicolaus Copernicus", "Johannes Gutenberg", "Leonardo da Vinci"],a:2},
+{d:1,q:"Which empire had its capital at Tenochtitlan?",o:["The Roman Empire", "The Ottoman Empire", "The Aztec Empire", "The Inca Empire"],a:2},
+{d:1,q:"Choose the correct answer: Which empire had its capital at Tenochtitlan?",o:["The Ottoman Empire", "The Aztec Empire", "The Inca Empire", "The Roman Empire"],a:1},
+{d:2,q:"Who was the first emperor of a unified China?",o:["Han Wudi", "Qin Shi Huang", "Kublai Khan", "Sun Yat-sen"],a:1},
+{d:2,q:"Choose the correct answer: Who was the first emperor of a unified China?",o:["Qin Shi Huang", "Kublai Khan", "Sun Yat-sen", "Han Wudi"],a:0},
+{d:3,q:"Around what year did the Industrial Revolution begin in Britain?",o:["Around 1760", "Around 1500", "Around 1850", "Around 1910"],a:0},
+{d:3,q:"Choose the correct answer: Around what year did the Industrial Revolution begin in Britain?",o:["Around 1500", "Around 1850", "Around 1910", "Around 1760"],a:3},
+{d:1,q:"Which Portuguese explorer reached India by sea in 1498?",o:["Ferdinand Magellan", "Bartolomeu Dias", "Christopher Columbus", "Vasco da Gama"],a:3},
+{d:1,q:"Choose the correct answer: Which Portuguese explorer reached India by sea in 1498?",o:["Bartolomeu Dias", "Christopher Columbus", "Vasco da Gama", "Ferdinand Magellan"],a:2},
+{d:2,q:"Which Egyptian queen allied with Julius Caesar and Mark Antony?",o:["Hatshepsut", "Sobekneferu", "Cleopatra", "Nefertiti"],a:2},
+{d:2,q:"Choose the correct answer: Which Egyptian queen allied with Julius Caesar and Mark Antony?",o:["Sobekneferu", "Cleopatra", "Nefertiti", "Hatshepsut"],a:1},
+{d:3,q:"In which year was the Universal Declaration of Human Rights adopted?",o:["1968", "1948", "1918", "1955"],a:1},
+{d:3,q:"Choose the correct answer: In which year was the Universal Declaration of Human Rights adopted?",o:["1948", "1918", "1955", "1968"],a:0},
+{d:1,q:"Who was the first president of the United States?",o:["George Washington", "Abraham Lincoln", "Thomas Jefferson", "John Adams"],a:0},
+{d:1,q:"Choose the correct answer: Who was the first president of the United States?",o:["Abraham Lincoln", "Thomas Jefferson", "John Adams", "George Washington"],a:3}
+],
+"General knowledge":[
+{d:1,q:"What is the chemical symbol for gold?",o:["Au", "Ag", "Gd", "Go"],a:0},
+{d:1,q:"Choose the correct answer: What is the chemical symbol for gold?",o:["Ag", "Gd", "Go", "Au"],a:3},
+{d:2,q:"How many sides does an octagon have?",o:["6", "7", "9", "8"],a:3},
+{d:2,q:"Choose the correct answer: How many sides does an octagon have?",o:["7", "9", "8", "6"],a:2},
+{d:3,q:"Which gas do plants absorb during photosynthesis?",o:["Nitrogen", "Hydrogen", "Carbon dioxide", "Oxygen"],a:2},
+{d:3,q:"Choose the correct answer: Which gas do plants absorb during photosynthesis?",o:["Hydrogen", "Carbon dioxide", "Oxygen", "Nitrogen"],a:1},
+{d:1,q:"What is the largest organ of the human body?",o:["Brain", "Skin", "Liver", "Lung"],a:1},
+{d:1,q:"Choose the correct answer: What is the largest organ of the human body?",o:["Skin", "Liver", "Lung", "Brain"],a:0},
+{d:2,q:"Which planet is known as the Red Planet?",o:["Mars", "Venus", "Jupiter", "Mercury"],a:0},
+{d:2,q:"Choose the correct answer: Which planet is known as the Red Planet?",o:["Venus", "Jupiter", "Mercury", "Mars"],a:3},
+{d:3,q:"How many minutes are in an hour?",o:["50", "90", "100", "60"],a:3},
+{d:3,q:"Choose the correct answer: How many minutes are in an hour?",o:["90", "100", "60", "50"],a:2},
+{d:1,q:"What is the chemical formula for water?",o:["O₂", "NaCl", "H₂O", "CO₂"],a:2},
+{d:1,q:"Choose the correct answer: What is the chemical formula for water?",o:["NaCl", "H₂O", "CO₂", "O₂"],a:1},
+{d:2,q:"Which instrument measures temperature?",o:["Anemometer", "Thermometer", "Barometer", "Hygrometer"],a:1},
+{d:2,q:"Choose the correct answer: Which instrument measures temperature?",o:["Thermometer", "Barometer", "Hygrometer", "Anemometer"],a:0},
+{d:3,q:"How many continents are in the common seven-continent model?",o:["7", "5", "6", "8"],a:0},
+{d:3,q:"Choose the correct answer: How many continents are in the common seven-continent model?",o:["5", "6", "8", "7"],a:3},
+{d:1,q:"Which part of a plant usually absorbs water from soil?",o:["Flower", "Leaf", "Fruit", "Root"],a:3},
+{d:1,q:"Choose the correct answer: Which part of a plant usually absorbs water from soil?",o:["Leaf", "Fruit", "Root", "Flower"],a:2},
+{d:2,q:"What is the approximate speed of light in a vacuum?",o:["3,000 km/s", "3,000,000 km/s", "300,000 km/s", "30,000 km/s"],a:2},
+{d:2,q:"Choose the correct answer: What is the approximate speed of light in a vacuum?",o:["3,000,000 km/s", "300,000 km/s", "30,000 km/s", "3,000 km/s"],a:1},
+{d:3,q:"Which vitamin can be produced in the skin through sunlight exposure?",o:["Vitamin K", "Vitamin D", "Vitamin C", "Vitamin B12"],a:1},
+{d:3,q:"Choose the correct answer: Which vitamin can be produced in the skin through sunlight exposure?",o:["Vitamin D", "Vitamin C", "Vitamin B12", "Vitamin K"],a:0},
+{d:1,q:"How many days are in a common year?",o:["365", "364", "366", "360"],a:0},
+{d:1,q:"Choose the correct answer: How many days are in a common year?",o:["364", "366", "360", "365"],a:3},
+{d:2,q:"What is the hardest naturally occurring material on the Mohs scale?",o:["Quartz", "Topaz", "Calcite", "Diamond"],a:3},
+{d:2,q:"Choose the correct answer: What is the hardest naturally occurring material on the Mohs scale?",o:["Topaz", "Calcite", "Diamond", "Quartz"],a:2},
+{d:3,q:"Which organ pumps blood around the body?",o:["Kidneys", "Stomach", "Heart", "Liver"],a:2},
+{d:3,q:"Choose the correct answer: Which organ pumps blood around the body?",o:["Stomach", "Heart", "Liver", "Kidneys"],a:1},
+{d:1,q:"Which language has the most native speakers worldwide?",o:["Hindi", "Mandarin Chinese", "English", "Spanish"],a:1},
+{d:1,q:"Choose the correct answer: Which language has the most native speakers worldwide?",o:["Mandarin Chinese", "English", "Spanish", "Hindi"],a:0},
+{d:2,q:"Which metal is liquid at room temperature?",o:["Mercury", "Iron", "Copper", "Aluminium"],a:0},
+{d:2,q:"Choose the correct answer: Which metal is liquid at room temperature?",o:["Iron", "Copper", "Aluminium", "Mercury"],a:3},
+{d:3,q:"How many colors are traditionally listed in a rainbow?",o:["5", "6", "8", "7"],a:3},
+{d:3,q:"Choose the correct answer: How many colors are traditionally listed in a rainbow?",o:["6", "8", "7", "5"],a:2},
+{d:1,q:"Which mammal lays eggs?",o:["Bat", "Koala", "Platypus", "Dolphin"],a:2},
+{d:1,q:"Choose the correct answer: Which mammal lays eggs?",o:["Koala", "Platypus", "Dolphin", "Bat"],a:1},
+{d:2,q:"What is the unit of frequency?",o:["Pascal", "Hertz", "Watt", "Joule"],a:1},
+{d:2,q:"Choose the correct answer: What is the unit of frequency?",o:["Hertz", "Watt", "Joule", "Pascal"],a:0},
+{d:3,q:"Which gas is most abundant in Earth's atmosphere?",o:["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],a:0},
+{d:3,q:"Choose the correct answer: Which gas is most abundant in Earth's atmosphere?",o:["Oxygen", "Carbon dioxide", "Argon", "Nitrogen"],a:3},
+{d:1,q:"Which tissue connects muscles to bones?",o:["Ligament", "Cartilage", "Epidermis", "Tendon"],a:3},
+{d:1,q:"Choose the correct answer: Which tissue connects muscles to bones?",o:["Cartilage", "Epidermis", "Tendon", "Ligament"],a:2},
+{d:2,q:"What is the atomic number of carbon?",o:["8", "12", "6", "4"],a:2},
+{d:2,q:"Choose the correct answer: What is the atomic number of carbon?",o:["12", "6", "4", "8"],a:1},
+{d:3,q:"What is the largest mammal on Earth?",o:["Whale shark", "Blue whale", "African elephant", "Giraffe"],a:1},
+{d:3,q:"Choose the correct answer: What is the largest mammal on Earth?",o:["Blue whale", "African elephant", "Giraffe", "Whale shark"],a:0},
+{d:1,q:"Which instrument is used to observe stars and planets?",o:["Telescope", "Microscope", "Periscope", "Stethoscope"],a:0},
+{d:1,q:"Choose the correct answer: Which instrument is used to observe stars and planets?",o:["Microscope", "Periscope", "Stethoscope", "Telescope"],a:3}
+],
+"Math":[
+{d:1,q:"What is 12 × 8?",o:["96", "88", "108", "86"],a:0},
+{d:1,q:"Choose the correct answer: What is 12 × 8?",o:["88", "108", "86", "96"],a:3},
+{d:2,q:"What is the square root of 81?",o:["8", "7", "6", "9"],a:3},
+{d:2,q:"Choose the correct answer: What is the square root of 81?",o:["7", "6", "9", "8"],a:2},
+{d:3,q:"What is the sum of the interior angles of a hexagon?",o:["600°", "900°", "720°", "540°"],a:2},
+{d:3,q:"Choose the correct answer: What is the sum of the interior angles of a hexagon?",o:["900°", "720°", "540°", "600°"],a:1},
+{d:1,q:"What is 15% of 200?",o:["35", "30", "20", "25"],a:1},
+{d:1,q:"Choose the correct answer: What is 15% of 200?",o:["30", "20", "25", "35"],a:0},
+{d:2,q:"What is 7 squared?",o:["49", "14", "42", "56"],a:0},
+{d:2,q:"Choose the correct answer: What is 7 squared?",o:["14", "42", "56", "49"],a:3},
+{d:3,q:"What is 144 divided by 12?",o:["10", "14", "16", "12"],a:3},
+{d:3,q:"Choose the correct answer: What is 144 divided by 12?",o:["14", "16", "12", "10"],a:2},
+{d:1,q:"What is the perimeter of a square with a 6 cm side?",o:["18 cm", "36 cm", "24 cm", "12 cm"],a:2},
+{d:1,q:"Choose the correct answer: What is the perimeter of a square with a 6 cm side?",o:["36 cm", "24 cm", "12 cm", "18 cm"],a:1},
+{d:2,q:"What is 3/4 of 20?",o:["18", "15", "10", "12"],a:1},
+{d:2,q:"Choose the correct answer: What is 3/4 of 20?",o:["15", "10", "12", "18"],a:0},
+{d:3,q:"What is π rounded to two decimal places?",o:["3.14", "3.41", "3.12", "3.16"],a:0},
+{d:3,q:"Choose the correct answer: What is π rounded to two decimal places?",o:["3.41", "3.12", "3.16", "3.14"],a:3},
+{d:1,q:"What is 25 × 4?",o:["90", "110", "125", "100"],a:3},
+{d:1,q:"Choose the correct answer: What is 25 × 4?",o:["110", "125", "100", "90"],a:2},
+{d:2,q:"What is the area of a rectangle measuring 8 cm by 5 cm?",o:["13 cm²", "80 cm²", "40 cm²", "26 cm²"],a:2},
+{d:2,q:"Choose the correct answer: What is the area of a rectangle measuring 8 cm by 5 cm?",o:["80 cm²", "40 cm²", "26 cm²", "13 cm²"],a:1},
+{d:3,q:"What is 2 cubed?",o:["12", "8", "6", "9"],a:1},
+{d:3,q:"Choose the correct answer: What is 2 cubed?",o:["8", "6", "9", "12"],a:0},
+{d:1,q:"What is the mean of 4, 8, and 12?",o:["8", "6", "10", "12"],a:0},
+{d:1,q:"Choose the correct answer: What is the mean of 4, 8, and 12?",o:["6", "10", "12", "8"],a:3},
+{d:2,q:"What is 1.5 + 2.75?",o:["3.25", "4.5", "5.25", "4.25"],a:3},
+{d:2,q:"Choose the correct answer: What is 1.5 + 2.75?",o:["4.5", "5.25", "4.25", "3.25"],a:2},
+{d:3,q:"What is 9 × 9?",o:["90", "99", "81", "72"],a:2},
+{d:3,q:"Choose the correct answer: What is 9 × 9?",o:["99", "81", "72", "90"],a:1},
+{d:1,q:"How many degrees are in a right angle?",o:["360°", "90°", "45°", "180°"],a:1},
+{d:1,q:"Choose the correct answer: How many degrees are in a right angle?",o:["90°", "45°", "180°", "360°"],a:0},
+{d:2,q:"What is 250 minus 87?",o:["163", "153", "173", "167"],a:0},
+{d:2,q:"Choose the correct answer: What is 250 minus 87?",o:["153", "173", "167", "163"],a:3},
+{d:3,q:"What is the smallest prime number?",o:["1", "3", "0", "2"],a:3},
+{d:3,q:"Choose the correct answer: What is the smallest prime number?",o:["3", "0", "2", "1"],a:2},
+{d:1,q:"What is 6 × 7?",o:["48", "40", "42", "36"],a:2},
+{d:1,q:"Choose the correct answer: What is 6 × 7?",o:["40", "42", "36", "48"],a:1},
+{d:2,q:"If x + 7 = 19, what is x?",o:["13", "12", "10", "11"],a:1},
+{d:2,q:"Choose the correct answer: If x + 7 = 19, what is x?",o:["12", "10", "11", "13"],a:0},
+{d:3,q:"What is 5 factorial?",o:["120", "60", "25", "720"],a:0},
+{d:3,q:"Choose the correct answer: What is 5 factorial?",o:["60", "25", "720", "120"],a:3},
+{d:1,q:"What is the area of a triangle with base 10 cm and height 6 cm?",o:["60 cm²", "16 cm²", "36 cm²", "30 cm²"],a:3},
+{d:1,q:"Choose the correct answer: What is the area of a triangle with base 10 cm and height 6 cm?",o:["16 cm²", "36 cm²", "30 cm²", "60 cm²"],a:2},
+{d:2,q:"What is 0.2 × 0.5?",o:["0.01", "0.7", "0.1", "1"],a:2},
+{d:2,q:"Choose the correct answer: What is 0.2 × 0.5?",o:["0.7", "0.1", "1", "0.01"],a:1},
+{d:3,q:"What is 1000 divided by 10?",o:["1000", "100", "10", "1"],a:1},
+{d:3,q:"Choose the correct answer: What is 1000 divided by 10?",o:["100", "10", "1", "1000"],a:0},
+{d:1,q:"What is the sum of the integers from 1 to 10?",o:["55", "45", "50", "60"],a:0},
+{d:1,q:"Choose the correct answer: What is the sum of the integers from 1 to 10?",o:["45", "50", "60", "55"],a:3}
+]
+}
+};
+const quizLabels={ro:{1:"UȘOR",2:"MEDIU",3:"GREU"},en:{1:"EASY",2:"MEDIUM",3:"HARD"}};
+function renderQuizCategory(inter,actions){
+ $("turnLabel").textContent=lang==="ro"?"Alegeți categoria împreună":"Choose a category together";
+ $("questionText").textContent=lang==="ro"?"Despre ce vreți să vă testați?":"What would you like to be quizzed on?";
+ $("questionType").textContent="QUIZ BATTLE";
+ let grid=document.createElement("div");grid.className="options";
+ Object.keys(quizCategories[lang]).concat([lang==="ro"?"Surpriză":"Surprise"]).forEach(cat=>{
+  let b=document.createElement("button");b.className="option";b.textContent=cat;
+  b.onclick=()=>{quizCategory=cat==="Surpriză"||cat==="Surprise"?"__mix":cat;quizQuestionPool=[];quizQuestion=null;quizAnswered=false;round=0;turn=0;players.forEach(p=>quizScores[p]=0);nextQuestion()};grid.append(b);
+ });inter.append(grid);
+}
+function getQuizQuestion(){
+ let all=quizCategory==="__mix"?Object.values(quizCategories[lang]).flat():(quizCategories[lang]&&quizCategories[lang][quizCategory])||[];
+ if(!all.length)return {d:1,q:lang==="ro"?"Nu există întrebări în această categorie.":"No questions are available in this category.",o:[lang==="ro"?"Încearcă din nou":"Try again",lang==="ro"?"Continuă":"Continue"],a:0};
+ if(!quizQuestionPool.length)quizQuestionPool=all.slice().sort(()=>Math.random()-.5);
+ let q=quizQuestionPool.pop(),correct=q.o[q.a],shuffled=q.o.map(v=>({v,sort:Math.random()})).sort((a,b)=>a.sort-b.sort).map(x=>x.v);q={...q,o:shuffled,a:shuffled.indexOf(correct)};return q;
+}
+function renderQuizTurn(inter,actions){
+ if(!quizQuestion)quizQuestion=getQuizQuestion();
+ const player=players[turn],q=quizQuestion;
+ $("turnLabel").textContent=tr("yourTurn",{name:player});
+ $("questionText").textContent=q.q;
+ $("questionType").textContent=quizLabels[lang][q.d]+" · "+(lang==="ro"?"ÎNTREBARE":"QUESTION");
+ let score=document.createElement("p");score.className="turn";score.textContent=(lang==="ro"?"Scor":"Score")+": "+players.map(p=>p+" "+quizScores[p]).join("  ·  ");inter.append(score);
+ let opts=document.createElement("div");opts.className="options";
+ q.o.forEach((choice,i)=>{let b=document.createElement("button");b.className="option";b.textContent=choice;b.onclick=()=>{
+  if(quizAnswered)return;quizAnswered=true;let correct=i===q.a,points=q.d===1?(correct?5:-2):q.d===2?(correct?10:-5):(correct?20:-10);
+  quizScores[player]+=points;b.classList.add(correct?"correct":"wrong");opts.querySelectorAll("button").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("correct")});
+  let result=document.createElement("p");result.className="notice";result.textContent=(correct?(lang==="ro"?"Corect! ":"Correct! "):(lang==="ro"?"Greșit. Răspuns corect: ":"Incorrect. Correct answer: "))+q.o[q.a]+" · "+(points>0?"+":"")+points+" pts";inter.append(result);
+  let next=document.createElement("button");next.className="btn";next.textContent=lang==="ro"?"Următorul jucător":"Next player";next.onclick=()=>{
+   quizAnswered=false;quizQuestion=null;turn++;
+   if(turn>=players.length){turn=0;round++;if(round>roundCount){showQuizFinish();return}}
+   nextQuestion();
+  };actions.innerHTML="";actions.append(next);
+ };opts.append(b)});inter.append(opts);
+}
+function showQuizFinish(){
+ show("finish");
+ let hero=$("finish").querySelector(".hero");let board=document.createElement("div");board.className="panel";board.style.marginTop="18px";
+ let ranking=players.slice().sort((a,b)=>quizScores[b]-quizScores[a]);
+ board.innerHTML="<h2>"+(lang==="ro"?"CLASAMENT FINAL":"FINAL LEADERBOARD")+"</h2>"+ranking.map((p,i)=>"<p>"+(i+1)+". "+escapeHtml(p)+" — <strong>"+quizScores[p]+" pts</strong></p>").join("");
+ hero.append(board);
+}
+
+function renderGame(){let m=modes.find(x=>x.id===modeId);document.documentElement.style.setProperty("--accent",m?.color||"#c5a6ff");$("gameModeTag").textContent=m[lang][0];$("roundLabel").textContent=modeId==="impostor"?"PARTY MYSTERY":String(Math.max(1,round)).padStart(2,"0")+" / "+String(roundCount).padStart(2,"0");$("gameProgress").style.width=(modeId==="impostor"?100:round/roundCount*100)+"%";let inter=$("gameInteraction"),actions=$("gameActions");inter.innerHTML="";actions.innerHTML="";if(modeId==="secret"){if(!quizCategory){renderQuizCategory(inter,actions);return}$("questionText").textContent="";$("questionType").textContent="QUIZ BATTLE";renderQuizTurn(inter,actions);return}$("questionText").textContent=modeId==="impostor"?(lang==="ro"?"Cine este impostorul?":"Who is the impostor?"):currentQuestion;$("questionType").textContent=modeId==="chaos"?"CHALLENGE":"THE QUESTION";if(modeId==="impostor")renderImpostor(inter,actions);else if(modeId==="likely")renderVoting(inter,actions);else if(modeId==="chaos")renderChaos(inter,actions);}
+$("gameHomeBtn").onclick=()=>{if(confirm(lang==="ro"?"Revii la meniu? Progresul rundei se pierde.":"Return to menu? Current progress will be lost.")){modeId=null;show("home")}};
+$("againBtn").onclick=()=>{round=0;show("modes")};$("homeBtn").onclick=()=>{modeId=null;show("home")};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show(b.dataset.back));
+applyLang();renderRounds();
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+
+</body></html>
